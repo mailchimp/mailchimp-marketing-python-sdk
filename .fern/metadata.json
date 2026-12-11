@@ -1,15 +1,15 @@
 {
-  "cliVersion": "5.89.4",
+  "cliVersion": "5.247.3",
   "generatorName": "fernapi/fern-python-sdk",
-  "generatorVersion": "5.29.3",
+  "generatorVersion": "5.43.2",
   "generatorConfig": {
+    "license_header": "Copyright © 2026 Intuit Inc.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nSPDX-License-Identifier: Apache-2.0\n",
     "package_name": "mailchimp_marketing",
     "client_class_name": "MailchimpClient"
   },
-  "originGitCommit": "be1fde73998f64663b5d0b09f4d80d695a30bba2",
+  "originGitCommit": "2915896a998c8e6032a2b84bc4c0d3fdaebf3c0c",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.0.3",
   "ciProvider": "github",
-  "sdkVersion": "1.0.3"
+  "sdkVersion": "3.0.81"
 }

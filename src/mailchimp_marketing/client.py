@@ -1,3 +1,19 @@
+# Copyright © 2026 Intuit Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # This file was auto-generated from our API Definition.
 
 from __future__ import annotations
@@ -33,6 +49,7 @@ if typing.TYPE_CHECKING:
     from .root.client import AsyncRootClient, RootClient
     from .search_campaigns.client import AsyncSearchCampaignsClient, SearchCampaignsClient
     from .search_members.client import AsyncSearchMembersClient, SearchMembersClient
+    from .segments.client import AsyncSegmentsClient, SegmentsClient
     from .sms_campaigns.client import AsyncSmsCampaignsClient, SmsCampaignsClient
     from .surveys.client import AsyncSurveysClient, SurveysClient
     from .template_folders.client import AsyncTemplateFoldersClient, TemplateFoldersClient
@@ -128,6 +145,7 @@ class MailchimpClient:
         self._account_exports: typing.Optional[AccountExportsClient] = None
         self._activity_feed: typing.Optional[ActivityFeedClient] = None
         self._audiences: typing.Optional[AudiencesClient] = None
+        self._segments: typing.Optional[SegmentsClient] = None
         self._authorized_apps: typing.Optional[AuthorizedAppsClient] = None
         self._automations: typing.Optional[AutomationsClient] = None
         self._batch_webhooks: typing.Optional[BatchWebhooksClient] = None
@@ -184,6 +202,14 @@ class MailchimpClient:
 
             self._audiences = AudiencesClient(client_wrapper=self._client_wrapper)
         return self._audiences
+
+    @property
+    def segments(self):
+        if self._segments is None:
+            from .segments.client import SegmentsClient  # noqa: E402
+
+            self._segments = SegmentsClient(client_wrapper=self._client_wrapper)
+        return self._segments
 
     @property
     def authorized_apps(self):
@@ -487,6 +513,7 @@ class AsyncMailchimpClient:
         self._account_exports: typing.Optional[AsyncAccountExportsClient] = None
         self._activity_feed: typing.Optional[AsyncActivityFeedClient] = None
         self._audiences: typing.Optional[AsyncAudiencesClient] = None
+        self._segments: typing.Optional[AsyncSegmentsClient] = None
         self._authorized_apps: typing.Optional[AsyncAuthorizedAppsClient] = None
         self._automations: typing.Optional[AsyncAutomationsClient] = None
         self._batch_webhooks: typing.Optional[AsyncBatchWebhooksClient] = None
@@ -543,6 +570,14 @@ class AsyncMailchimpClient:
 
             self._audiences = AsyncAudiencesClient(client_wrapper=self._client_wrapper)
         return self._audiences
+
+    @property
+    def segments(self):
+        if self._segments is None:
+            from .segments.client import AsyncSegmentsClient  # noqa: E402
+
+            self._segments = AsyncSegmentsClient(client_wrapper=self._client_wrapper)
+        return self._segments
 
     @property
     def authorized_apps(self):

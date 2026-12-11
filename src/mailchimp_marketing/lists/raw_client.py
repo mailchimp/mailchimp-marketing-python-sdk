@@ -1,3 +1,19 @@
+# Copyright © 2026 Intuit Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # This file was auto-generated from our API Definition.
 
 import datetime as dt
@@ -3079,12 +3095,7 @@ class RawListsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def create_member_note(
-        self,
-        list_id: str,
-        subscriber_hash: str,
-        *,
-        note: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, list_id: str, subscriber_hash: str, *, note: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[MemberNotes]:
         """
         Add a new note for a specific subscriber.
@@ -3097,7 +3108,7 @@ class RawListsClient:
         subscriber_hash : str
             The MD5 hash of the lowercase version of the list member's email address.
 
-        note : typing.Optional[str]
+        note : str
             The content of the note. Note length is limited to 1,000 characters.
 
         request_options : typing.Optional[RequestOptions]
@@ -4676,9 +4687,9 @@ class RawListsClient:
             request_options=request_options,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return HttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -4742,9 +4753,9 @@ class RawListsClient:
             omit=OMIT,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return HttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -4790,9 +4801,9 @@ class RawListsClient:
             request_options=request_options,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return HttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -4903,9 +4914,9 @@ class RawListsClient:
             omit=OMIT,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return HttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -4971,9 +4982,9 @@ class RawListsClient:
             omit=OMIT,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return HttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -8308,12 +8319,7 @@ class AsyncRawListsClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def create_member_note(
-        self,
-        list_id: str,
-        subscriber_hash: str,
-        *,
-        note: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, list_id: str, subscriber_hash: str, *, note: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[MemberNotes]:
         """
         Add a new note for a specific subscriber.
@@ -8326,7 +8332,7 @@ class AsyncRawListsClient:
         subscriber_hash : str
             The MD5 hash of the lowercase version of the list member's email address.
 
-        note : typing.Optional[str]
+        note : str
             The content of the note. Note length is limited to 1,000 characters.
 
         request_options : typing.Optional[RequestOptions]
@@ -9917,9 +9923,9 @@ class AsyncRawListsClient:
             request_options=request_options,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return AsyncHttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -9983,9 +9989,9 @@ class AsyncRawListsClient:
             omit=OMIT,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return AsyncHttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -10031,9 +10037,9 @@ class AsyncRawListsClient:
             request_options=request_options,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return AsyncHttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -10144,9 +10150,9 @@ class AsyncRawListsClient:
             omit=OMIT,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return AsyncHttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(
@@ -10212,9 +10218,9 @@ class AsyncRawListsClient:
             omit=OMIT,
         )
         try:
-            if _response is None or not _response.text.strip():
-                return AsyncHttpResponse(response=_response, data=None)
             if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
                 _data = typing.cast(
                     typing.Any,
                     parse_obj_as(

@@ -1,3 +1,19 @@
+# Copyright © 2026 Intuit Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # This file was auto-generated from our API Definition.
 
 import datetime as dt
@@ -74,10 +90,10 @@ class SmsCampaignsClient:
         )
         response = client.sms_campaigns.list()
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             fields=fields, exclude_fields=exclude_fields, count=count, offset=offset, request_options=request_options
@@ -87,7 +103,7 @@ class SmsCampaignsClient:
         self,
         *,
         name: str,
-        list_id: typing.Optional[int] = OMIT,
+        list_id: int,
         folder_id: typing.Optional[str] = OMIT,
         segments: typing.Optional[typing.Sequence[int]] = OMIT,
         excluded_segments: typing.Optional[typing.Sequence[int]] = OMIT,
@@ -101,7 +117,7 @@ class SmsCampaignsClient:
         name : str
             The name of the campaign.
 
-        list_id : typing.Optional[int]
+        list_id : int
             The numeric ID of the list to send the campaign to.
 
         folder_id : typing.Optional[str]
@@ -130,6 +146,7 @@ class SmsCampaignsClient:
         )
         client.sms_campaigns.create(
             name="name",
+            list_id=1,
         )
         """
         _response = self._raw_client.create(
@@ -544,11 +561,10 @@ class AsyncSmsCampaignsClient:
         async def main() -> None:
             response = await client.sms_campaigns.list()
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
@@ -561,7 +577,7 @@ class AsyncSmsCampaignsClient:
         self,
         *,
         name: str,
-        list_id: typing.Optional[int] = OMIT,
+        list_id: int,
         folder_id: typing.Optional[str] = OMIT,
         segments: typing.Optional[typing.Sequence[int]] = OMIT,
         excluded_segments: typing.Optional[typing.Sequence[int]] = OMIT,
@@ -575,7 +591,7 @@ class AsyncSmsCampaignsClient:
         name : str
             The name of the campaign.
 
-        list_id : typing.Optional[int]
+        list_id : int
             The numeric ID of the list to send the campaign to.
 
         folder_id : typing.Optional[str]
@@ -609,6 +625,7 @@ class AsyncSmsCampaignsClient:
         async def main() -> None:
             await client.sms_campaigns.create(
                 name="name",
+                list_id=1,
             )
 
 
