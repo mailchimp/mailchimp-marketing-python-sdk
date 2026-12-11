@@ -1,3 +1,19 @@
+# Copyright © 2026 Intuit Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # This file was auto-generated from our API Definition.
 
 import typing
@@ -71,17 +87,22 @@ class ConnectedSitesClient:
         )
         response = client.connected_sites.list()
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list(
             fields=fields, exclude_fields=exclude_fields, count=count, offset=offset, request_options=request_options
         )
 
     def create(
-        self, *, domain: str, foreign_id: str, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        domain: str,
+        foreign_id: str,
+        list_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConnectedSite:
         """
         Create a new Mailchimp connected site.
@@ -93,6 +114,9 @@ class ConnectedSitesClient:
 
         foreign_id : str
             The unique identifier for the site.
+
+        list_id : typing.Optional[str]
+            The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -114,7 +138,9 @@ class ConnectedSitesClient:
             foreign_id="MC001",
         )
         """
-        _response = self._raw_client.create(domain=domain, foreign_id=foreign_id, request_options=request_options)
+        _response = self._raw_client.create(
+            domain=domain, foreign_id=foreign_id, list_id=list_id, request_options=request_options
+        )
         return _response.data
 
     def get(
@@ -193,6 +219,45 @@ class ConnectedSitesClient:
         _response = self._raw_client.delete(connected_site_id, request_options=request_options)
         return _response.data
 
+    def patch_connected_sites_id(
+        self, connected_site_id: str, *, list_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConnectedSite:
+        """
+        Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+
+        Parameters
+        ----------
+        connected_site_id : str
+            The unique identifier for the site.
+
+        list_id : str
+            The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConnectedSite
+
+
+        Examples
+        --------
+        from mailchimp_marketing import MailchimpClient
+
+        client = MailchimpClient(
+            token="YOUR_TOKEN",
+        )
+        client.connected_sites.patch_connected_sites_id(
+            connected_site_id="connected_site_id",
+            list_id="1a2df69511",
+        )
+        """
+        _response = self._raw_client.patch_connected_sites_id(
+            connected_site_id, list_id=list_id, request_options=request_options
+        )
+        return _response.data
+
     def create_action_verify_script_installation(
         self, connected_site_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
@@ -223,6 +288,74 @@ class ConnectedSitesClient:
         )
         """
         _response = self._raw_client.create_action_verify_script_installation(
+            connected_site_id, request_options=request_options
+        )
+        return _response.data
+
+    def post_connected_sites_id_actions_enable_pixel(
+        self, connected_site_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+
+        Parameters
+        ----------
+        connected_site_id : str
+            The unique identifier for the site.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from mailchimp_marketing import MailchimpClient
+
+        client = MailchimpClient(
+            token="YOUR_TOKEN",
+        )
+        client.connected_sites.post_connected_sites_id_actions_enable_pixel(
+            connected_site_id="connected_site_id",
+        )
+        """
+        _response = self._raw_client.post_connected_sites_id_actions_enable_pixel(
+            connected_site_id, request_options=request_options
+        )
+        return _response.data
+
+    def post_connected_sites_id_actions_disable_pixel(
+        self, connected_site_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Disable the Mailchimp tracking pixel for a connected site.
+
+        Parameters
+        ----------
+        connected_site_id : str
+            The unique identifier for the site.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from mailchimp_marketing import MailchimpClient
+
+        client = MailchimpClient(
+            token="YOUR_TOKEN",
+        )
+        client.connected_sites.post_connected_sites_id_actions_disable_pixel(
+            connected_site_id="connected_site_id",
+        )
+        """
+        _response = self._raw_client.post_connected_sites_id_actions_disable_pixel(
             connected_site_id, request_options=request_options
         )
         return _response.data
@@ -291,11 +424,10 @@ class AsyncConnectedSitesClient:
         async def main() -> None:
             response = await client.connected_sites.list()
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())
@@ -305,7 +437,12 @@ class AsyncConnectedSitesClient:
         )
 
     async def create(
-        self, *, domain: str, foreign_id: str, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        domain: str,
+        foreign_id: str,
+        list_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> ConnectedSite:
         """
         Create a new Mailchimp connected site.
@@ -317,6 +454,9 @@ class AsyncConnectedSitesClient:
 
         foreign_id : str
             The unique identifier for the site.
+
+        list_id : typing.Optional[str]
+            The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -346,7 +486,9 @@ class AsyncConnectedSitesClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.create(domain=domain, foreign_id=foreign_id, request_options=request_options)
+        _response = await self._raw_client.create(
+            domain=domain, foreign_id=foreign_id, list_id=list_id, request_options=request_options
+        )
         return _response.data
 
     async def get(
@@ -441,6 +583,53 @@ class AsyncConnectedSitesClient:
         _response = await self._raw_client.delete(connected_site_id, request_options=request_options)
         return _response.data
 
+    async def patch_connected_sites_id(
+        self, connected_site_id: str, *, list_id: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> ConnectedSite:
+        """
+        Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+
+        Parameters
+        ----------
+        connected_site_id : str
+            The unique identifier for the site.
+
+        list_id : str
+            The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConnectedSite
+
+
+        Examples
+        --------
+        import asyncio
+
+        from mailchimp_marketing import AsyncMailchimpClient
+
+        client = AsyncMailchimpClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.connected_sites.patch_connected_sites_id(
+                connected_site_id="connected_site_id",
+                list_id="1a2df69511",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.patch_connected_sites_id(
+            connected_site_id, list_id=list_id, request_options=request_options
+        )
+        return _response.data
+
     async def create_action_verify_script_installation(
         self, connected_site_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
@@ -479,6 +668,90 @@ class AsyncConnectedSitesClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.create_action_verify_script_installation(
+            connected_site_id, request_options=request_options
+        )
+        return _response.data
+
+    async def post_connected_sites_id_actions_enable_pixel(
+        self, connected_site_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+
+        Parameters
+        ----------
+        connected_site_id : str
+            The unique identifier for the site.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from mailchimp_marketing import AsyncMailchimpClient
+
+        client = AsyncMailchimpClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.connected_sites.post_connected_sites_id_actions_enable_pixel(
+                connected_site_id="connected_site_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.post_connected_sites_id_actions_enable_pixel(
+            connected_site_id, request_options=request_options
+        )
+        return _response.data
+
+    async def post_connected_sites_id_actions_disable_pixel(
+        self, connected_site_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Disable the Mailchimp tracking pixel for a connected site.
+
+        Parameters
+        ----------
+        connected_site_id : str
+            The unique identifier for the site.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from mailchimp_marketing import AsyncMailchimpClient
+
+        client = AsyncMailchimpClient(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.connected_sites.post_connected_sites_id_actions_disable_pixel(
+                connected_site_id="connected_site_id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.post_connected_sites_id_actions_disable_pixel(
             connected_site_id, request_options=request_options
         )
         return _response.data
