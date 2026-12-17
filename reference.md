@@ -1,6 +1,6 @@
 # Reference
 ## root
-<details><summary><code>client.root.<a href="src/mailchimp_marketing/root/client.py">list</a>(...) -> ListRootResponse</code></summary>
+<details><summary><code>client.root.<a href="src/mailchimp_marketing/root/client.py#L42-L78">list</a>(...) -> ListRootResponse</code></summary>
 <dl>
 <dd>
 
@@ -80,7 +80,7 @@ client.root.list()
 </details>
 
 ## AccountExports
-<details><summary><code>client.account_exports.<a href="src/mailchimp_marketing/account_exports/client.py">list</a>(...) -> ListAccountExportsResponse</code></summary>
+<details><summary><code>client.account_exports.<a href="src/mailchimp_marketing/account_exports/client.py#L51-L101">list</a>(...) -> ListAccountExportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -175,7 +175,7 @@ client.account_exports.list()
 </dl>
 </details>
 
-<details><summary><code>client.account_exports.<a href="src/mailchimp_marketing/account_exports/client.py">create</a>(...) -> CreateAccountExportsResponse</code></summary>
+<details><summary><code>client.account_exports.<a href="src/mailchimp_marketing/account_exports/client.py#L103-L143">create</a>(...) -> CreateAccountExportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -259,7 +259,7 @@ client.account_exports.create(
 </dl>
 </details>
 
-<details><summary><code>client.account_exports.<a href="src/mailchimp_marketing/account_exports/client.py">get</a>(...) -> GetAccountExportsResponse</code></summary>
+<details><summary><code>client.account_exports.<a href="src/mailchimp_marketing/account_exports/client.py#L145-L189">get</a>(...) -> GetAccountExportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -349,7 +349,7 @@ client.account_exports.get(
 </details>
 
 ## ActivityFeed
-<details><summary><code>client.activity_feed.<a href="src/mailchimp_marketing/activity_feed/client.py">list</a>() -> typing.List[ListActivityFeedResponseItem]</code></summary>
+<details><summary><code>client.activity_feed.<a href="src/mailchimp_marketing/activity_feed/client.py#L47-L73">list</a>() -> typing.List[ListActivityFeedResponseItem]</code></summary>
 <dl>
 <dd>
 
@@ -412,7 +412,7 @@ client.activity_feed.list()
 </dl>
 </details>
 
-<details><summary><code>client.activity_feed.<a href="src/mailchimp_marketing/activity_feed/client.py">list_chimp_chatter</a>(...) -> ListChimpChatterActivityFeedResponse</code></summary>
+<details><summary><code>client.activity_feed.<a href="src/mailchimp_marketing/activity_feed/client.py#L75-L115">list_chimp_chatter</a>(...) -> ListChimpChatterActivityFeedResponse</code></summary>
 <dl>
 <dd>
 
@@ -491,8 +491,1614 @@ client.activity_feed.list_chimp_chatter()
 </dl>
 </details>
 
+## Audiences
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L65-L152">get_audience_contact_list</a>(...) -> GetAudienceContactListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a list of omni-channel contacts for a given audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.get_audience_contact_list(
+    audience_id="audience_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `typing.Optional[int]` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**created_before:** `typing.Optional[datetime.datetime]` — Restricts the response to contacts created at or before the specified time (inclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**created_since:** `typing.Optional[datetime.datetime]` — Restricts the response to contacts created after the specified time (exclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updated_before:** `typing.Optional[datetime.datetime]` — Restricts the response to contacts updated at or before the specified time (inclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**updated_since:** `typing.Optional[datetime.datetime]` — Restricts the response to contacts updated after the specified time (exclusive). Uses ISO 8601 format: 2025-04-23T15:41:36+00:00.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_field:** `typing.Optional[GetAudienceContactListRequestSortField]` — Specifies the field to sort the returned contacts by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_dir:** `typing.Optional[GetAudienceContactListRequestSortDir]` — Determines the order direction for sorted results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L154-L229">create_audience_contact</a>(...) -> AudiencesContact</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a new omni-channel contact for an audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.create_audience_contact(
+    audience_id="audience_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merge_field_validation_mode:** `typing.Optional[CreateAudienceContactRequestMergeFieldValidationMode]` — Defines how merge field validation is handled. When set to `ignore_required_checks`, the API does not raise an error if required merge fields are missing from the request. When set to `strict`, the API enforces validation and returns an error if any required merge field is not provided. If this setting is omitted, `strict` is applied by default.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**data_mode:** `typing.Optional[CreateAudienceContactRequestDataMode]` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email_channel:** `typing.Optional[CreateAudienceContactRequestEmailChannel]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[str]` — The contact's detected language.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merge_fields:** `typing.Optional[typing.Dict[str, CreateAudienceContactRequestMergeFieldsValue]]` — A dictionary of merge fields where the keys are the merge tags. See the [Merge Fields documentation](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for more about the structure.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sms_channel:** `typing.Optional[CreateAudienceContactRequestSmsChannel]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `typing.Optional[typing.List[CreateAudienceContactRequestTagsItem]]` — An array of tags to add to the contact. Accepts tag name strings or objects with name and status. This operation is append-only; existing tags will be preserved, and only new tags from this array will be added.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**update_existing:** `typing.Optional[bool]` — If a contact already exists, update them instead of returning a conflict error. When `true` and a matching contact is found (by email or phone), the existing contact is updated with the provided channel data. Defaults to `false`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L231-L280">get_audience_contact</a>(...) -> AudiencesContact</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a specific omni-channel contact in an audience.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.get_audience_contact(
+    audience_id="audience_id",
+    contact_id="contact_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contact_id:** `str` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L282-L316">delete_audience_contact</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.delete_audience_contact(
+    audience_id="audience_id",
+    contact_id="contact_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contact_id:** `str` — A unique identifier for the contact, which can be a Mailchimp contact ID or a channel hash. A channel hash must follow the format email:[md5_hash] (where the hash is the MD5 of the lowercased email address) or sms:[sha256_hash] (where the hash is the SHA256 of the E.164-formatted phone number).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L318-L394">patch_audience_contact</a>(...) -> AudiencesContact</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update an existing omni-channel contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.patch_audience_contact(
+    audience_id="audience_id",
+    contact_id="contact_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contact_id:** `str` — The unique id for the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merge_field_validation_mode:** `typing.Optional[PatchAudienceContactRequestMergeFieldValidationMode]` — Defines how merge field validation is handled. When set to `ignore_required_checks`, the API does not raise an error if required merge fields are missing from the request. When set to `strict`, the API enforces validation and returns an error if any required merge field is not provided. If this setting is omitted, `strict` is applied by default.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**data_mode:** `typing.Optional[PatchAudienceContactRequestDataMode]` — Indicates the data processing mode. In `historical` mode, contact data changes do not trigger automations, webhooks or single opt-in or double opt-in workflows. In `live` mode, such changes do trigger them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email_channel:** `typing.Optional[PatchAudienceContactRequestEmailChannel]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[str]` — The contact's detected language.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**merge_fields:** `typing.Optional[typing.Dict[str, PatchAudienceContactRequestMergeFieldsValue]]` — A dictionary of merge fields where the keys are the merge tags. See the [Merge Fields documentation](https://mailchimp.com/developer/marketing/docs/merge-fields/#structure) for more about the structure.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sms_channel:** `typing.Optional[PatchAudienceContactRequestSmsChannel]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `typing.Optional[typing.List[PatchAudienceContactRequestTagsItem]]` — An array of tags to add to the contact. Accepts tag name strings or objects with name and status. This operation is append-only; existing tags will be preserved, and only new tags from this array will be added.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L396-L432">post_audiences_contacts_actions_archive</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Archives a Contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.post_audiences_contacts_actions_archive(
+    audience_id="audience_id",
+    contact_id="contact_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contact_id:** `str` — The unique id for the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.audiences.<a href="src/mailchimp_marketing/audiences/client.py#L434-L470">post_audiences_contacts_actions_forget</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Forgets a Contact.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.audiences.post_audiences_contacts_actions_forget(
+    audience_id="audience_id",
+    contact_id="contact_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**audience_id:** `str` — The unique ID for the audience.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**contact_id:** `str` — The unique id for the contact.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L55-L122">get_segment_list</a>(...) -> GetSegmentListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.get_segment_list(
+    list_id="list_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**list_id:** `str` — The unique ID of the list to get segments from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `typing.Optional[int]` — The number of segments to return. The default is 10. Use a whole number from 1 to 1000. If you use a different value, the API returns a 400 error. The API does not change the value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — To get the next page of segments, set `cursor` to the `next_cursor` value from the previous response. Do not make or change a cursor value. If you do, pagination can stop without notice. To get the first page, do not include `cursor`. If a response does not contain `next_cursor`, there are no more pages. If segments are created or deleted while you get the pages, the response can skip or repeat a segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_field:** `typing.Optional[GetSegmentListRequestSortField]` — The field to sort the segments by.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort_dir:** `typing.Optional[GetSegmentListRequestSortDir]` — The sort direction. The default is DESC. Use ASC or DESC. The value is not case-sensitive. If you use a different value, the API returns a 400 error.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L124-L190">create_segment</a>(...) -> CreateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient, SegmentDefinition, SegmentDefinitionContacts, SegmentDefinitionContactsEmail, SegmentDefinitionContactsEmailMarketingItem
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.create_segment(
+    definition=SegmentDefinition(
+        conditions=[
+            {
+                "field": "merge0",
+                "op": "contains",
+                "value": ["yahoo.com"]
+            }
+        ],
+        contacts=SegmentDefinitionContacts(
+            email=SegmentDefinitionContactsEmail(
+                marketing=[
+                    SegmentDefinitionContactsEmailMarketingItem(
+                        sendable=True,
+                    )
+                ],
+            ),
+        ),
+        match="all",
+        schema_version=2,
+    ),
+    list_id="a1b2c3d4e5",
+    name="Example Segment",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**definition:** `SegmentDefinition` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**list_id:** `str` — The unique ID of the list that contains the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — The name of the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L192-L236">get_segment</a>(...) -> GetSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.get_segment(
+    segment_id="segment_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L238-L266">delete_segment</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.delete_segment(
+    segment_id="segment_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L268-L311">update_segment</a>(...) -> UpdateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.update_segment(
+    segment_id="segment_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**definition:** `typing.Optional[SegmentDefinition]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — The name of the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L313-L344">create_segment_snapshot</a>(...) -> CreateSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.create_segment_snapshot(
+    segment_id="segment_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L346-L381">get_segment_snapshot</a>(...) -> GetSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.get_segment_snapshot(
+    segment_id="segment_id",
+    snapshot_id="snapshot_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshot_id:** `str` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L383-L451">get_segment_snapshot_contact_id_list</a>(...) -> GetSegmentSnapshotContactIdListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.get_segment_snapshot_contact_id_list(
+    segment_id="segment_id",
+    snapshot_id="snapshot_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**snapshot_id:** `str` — The unique id for the snapshot.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to return. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**exclude_fields:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — A comma-separated list of fields to exclude. Reference parameters of sub-objects with dot notation.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**count:** `typing.Optional[int]` — The number of records to return. Default value is 10. Maximum value is 1000
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — The number of members to return in one page. The default is 1000. The maximum is 100000.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — Paginate through a collection of records by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request. Default value fetches the first "page" of results.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="src/mailchimp_marketing/segments/client.py#L453-L484">get_segment_count</a>(...) -> GetSegmentCountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.segments.get_segment_count(
+    segment_id="segment_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**segment_id:** `str` — The unique id for the segment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AuthorizedApps
-<details><summary><code>client.authorized_apps.<a href="src/mailchimp_marketing/authorized_apps/client.py">list</a>(...) -> ListAuthorizedAppsResponse</code></summary>
+<details><summary><code>client.authorized_apps.<a href="src/mailchimp_marketing/authorized_apps/client.py#L45-L95">list</a>(...) -> ListAuthorizedAppsResponse</code></summary>
 <dl>
 <dd>
 
@@ -587,7 +2193,7 @@ client.authorized_apps.list()
 </dl>
 </details>
 
-<details><summary><code>client.authorized_apps.<a href="src/mailchimp_marketing/authorized_apps/client.py">get</a>(...) -> GetAuthorizedAppsResponse</code></summary>
+<details><summary><code>client.authorized_apps.<a href="src/mailchimp_marketing/authorized_apps/client.py#L97-L141">get</a>(...) -> GetAuthorizedAppsResponse</code></summary>
 <dl>
 <dd>
 
@@ -677,7 +2283,7 @@ client.authorized_apps.get(
 </details>
 
 ## automations
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">list</a>(...) -> ListAutomationsResponse</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L60-L139">list</a>(...) -> ListAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -812,7 +2418,7 @@ client.automations.list()
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create</a>(...) -> AutomationWorkflow</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L141-L192">create</a>(...) -> AutomationWorkflow</code></summary>
 <dl>
 <dd>
 
@@ -905,7 +2511,7 @@ client.automations.create(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">get</a>(...) -> AutomationWorkflow</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L194-L238">get</a>(...) -> AutomationWorkflow</code></summary>
 <dl>
 <dd>
 
@@ -994,7 +2600,7 @@ client.automations.get(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_action_archive</a>(...)</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L240-L270">create_action_archive</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1067,7 +2673,7 @@ client.automations.create_action_archive(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_action_pause_all_email</a>(...)</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L272-L302">create_action_pause_all_email</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1140,7 +2746,7 @@ client.automations.create_action_pause_all_email(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_action_start_all_email</a>(...)</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L304-L334">create_action_start_all_email</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1213,7 +2819,7 @@ client.automations.create_action_start_all_email(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">list_emails</a>(...) -> ListEmailsAutomationsResponse</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L336-L367">list_emails</a>(...) -> ListEmailsAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1286,7 +2892,7 @@ client.automations.list_emails(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">get_email</a>(...) -> AutomationWorkflowEmail</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L369-L404">get_email</a>(...) -> AutomationWorkflowEmail</code></summary>
 <dl>
 <dd>
 
@@ -1368,7 +2974,7 @@ client.automations.get_email(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">delete_email</a>(...)</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L406-L440">delete_email</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1450,7 +3056,7 @@ client.automations.delete_email(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">update_email</a>(...) -> AutomationWorkflowEmail</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L442-L491">update_email</a>(...) -> AutomationWorkflowEmail</code></summary>
 <dl>
 <dd>
 
@@ -1548,7 +3154,7 @@ client.automations.update_email(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_email_action_pause</a>(...)</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L493-L529">create_email_action_pause</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1630,7 +3236,7 @@ client.automations.create_email_action_pause(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_email_action_start</a>(...)</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L531-L567">create_email_action_start</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -1712,7 +3318,7 @@ client.automations.create_email_action_start(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">list_email_queue</a>(...) -> ListEmailQueueAutomationsResponse</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L569-L604">list_email_queue</a>(...) -> ListEmailQueueAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1794,7 +3400,7 @@ client.automations.list_email_queue(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_email_queue</a>(...) -> SubscriberInAutomationQueue</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L606-L652">create_email_queue</a>(...) -> SubscriberInAutomationQueue</code></summary>
 <dl>
 <dd>
 
@@ -1885,7 +3491,7 @@ client.automations.create_email_queue(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">get_email_queue</a>(...) -> SubscriberInAutomationQueue</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L654-L700">get_email_queue</a>(...) -> SubscriberInAutomationQueue</code></summary>
 <dl>
 <dd>
 
@@ -1976,7 +3582,7 @@ client.automations.get_email_queue(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">list_removed_subscribers</a>(...) -> ListRemovedSubscribersAutomationsResponse</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L702-L733">list_removed_subscribers</a>(...) -> ListRemovedSubscribersAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2049,7 +3655,7 @@ client.automations.list_removed_subscribers(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">create_removed_subscriber</a>(...) -> SubscriberRemovedFromAutomationWorkflow</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L735-L772">create_removed_subscriber</a>(...) -> SubscriberRemovedFromAutomationWorkflow</code></summary>
 <dl>
 <dd>
 
@@ -2131,7 +3737,7 @@ client.automations.create_removed_subscriber(
 </dl>
 </details>
 
-<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py">get_removed_subscriber</a>(...) -> SubscriberRemovedFromAutomationWorkflow</code></summary>
+<details><summary><code>client.automations.<a href="src/mailchimp_marketing/automations/client.py#L774-L811">get_removed_subscriber</a>(...) -> SubscriberRemovedFromAutomationWorkflow</code></summary>
 <dl>
 <dd>
 
@@ -2214,7 +3820,7 @@ client.automations.get_removed_subscriber(
 </details>
 
 ## BatchWebhooks
-<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py">list</a>(...) -> ListBatchWebhooksResponse</code></summary>
+<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py#L48-L98">list</a>(...) -> ListBatchWebhooksResponse</code></summary>
 <dl>
 <dd>
 
@@ -2309,7 +3915,7 @@ client.batch_webhooks.list()
 </dl>
 </details>
 
-<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py">create</a>(...) -> BatchWebhook</code></summary>
+<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py#L100-L138">create</a>(...) -> CreateBatchWebhooksResponse</code></summary>
 <dl>
 <dd>
 
@@ -2390,7 +3996,7 @@ client.batch_webhooks.create(
 </dl>
 </details>
 
-<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py">get</a>(...) -> BatchWebhook</code></summary>
+<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py#L140-L184">get</a>(...) -> BatchWebhook</code></summary>
 <dl>
 <dd>
 
@@ -2479,7 +4085,7 @@ client.batch_webhooks.get(
 </dl>
 </details>
 
-<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py#L186-L214">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -2552,7 +4158,7 @@ client.batch_webhooks.delete(
 </dl>
 </details>
 
-<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py">update</a>(...) -> BatchWebhook</code></summary>
+<details><summary><code>client.batch_webhooks.<a href="src/mailchimp_marketing/batch_webhooks/client.py#L216-L258">update</a>(...) -> BatchWebhook</code></summary>
 <dl>
 <dd>
 
@@ -2642,7 +4248,7 @@ client.batch_webhooks.update(
 </details>
 
 ## batches
-<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py">list</a>(...) -> ListBatchesResponse</code></summary>
+<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py#L48-L98">list</a>(...) -> ListBatchesResponse</code></summary>
 <dl>
 <dd>
 
@@ -2737,7 +4343,7 @@ client.batches.list()
 </dl>
 </details>
 
-<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py">create</a>(...) -> Batch</code></summary>
+<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py#L100-L140">create</a>(...) -> Batch</code></summary>
 <dl>
 <dd>
 
@@ -2816,7 +4422,7 @@ client.batches.create(
 </dl>
 </details>
 
-<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py">get</a>(...) -> Batch</code></summary>
+<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py#L142-L186">get</a>(...) -> Batch</code></summary>
 <dl>
 <dd>
 
@@ -2905,7 +4511,7 @@ client.batches.get(
 </dl>
 </details>
 
-<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.batches.<a href="src/mailchimp_marketing/batches/client.py#L188-L216">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -2979,7 +4585,7 @@ client.batches.delete(
 </details>
 
 ## CampaignFolders
-<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py">list</a>(...) -> CampaignFolders</code></summary>
+<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py#L49-L99">list</a>(...) -> CampaignFolders</code></summary>
 <dl>
 <dd>
 
@@ -3074,7 +4680,7 @@ client.campaign_folders.list()
 </dl>
 </details>
 
-<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py">create</a>(...) -> CampaignFolders</code></summary>
+<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py#L101-L130">create</a>(...) -> CampaignFolders</code></summary>
 <dl>
 <dd>
 
@@ -3147,7 +4753,7 @@ client.campaign_folders.create(
 </dl>
 </details>
 
-<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py">get</a>(...) -> GetCampaignFoldersResponse</code></summary>
+<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py#L132-L176">get</a>(...) -> GetCampaignFoldersResponse</code></summary>
 <dl>
 <dd>
 
@@ -3236,7 +4842,7 @@ client.campaign_folders.get(
 </dl>
 </details>
 
-<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py#L178-L206">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -3309,7 +4915,7 @@ client.campaign_folders.delete(
 </dl>
 </details>
 
-<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py">update</a>(...) -> UpdateCampaignFoldersResponse</code></summary>
+<details><summary><code>client.campaign_folders.<a href="src/mailchimp_marketing/campaign_folders/client.py#L208-L243">update</a>(...) -> UpdateCampaignFoldersResponse</code></summary>
 <dl>
 <dd>
 
@@ -3392,7 +4998,7 @@ client.campaign_folders.update(
 </details>
 
 ## campaigns
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">list</a>(...) -> ListCampaignsResponse</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L80-L199">list</a>(...) -> ListCampaignsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3591,7 +5197,7 @@ client.campaigns.list()
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create</a>(...) -> Campaign</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L201-L272">create</a>(...) -> Campaign</code></summary>
 <dl>
 <dd>
 
@@ -3720,7 +5326,7 @@ client.campaigns.create(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">get</a>(...) -> Campaign</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L274-L331">get</a>(...) -> Campaign</code></summary>
 <dl>
 <dd>
 
@@ -3825,7 +5431,7 @@ client.campaigns.get(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L333-L361">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -3898,7 +5504,7 @@ client.campaigns.delete(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">update</a>(...) -> Campaign</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L363-L429">update</a>(...) -> Campaign</code></summary>
 <dl>
 <dd>
 
@@ -4019,7 +5625,7 @@ client.campaigns.update(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_cancel_send</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L431-L461">create_action_cancel_send</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4092,7 +5698,7 @@ client.campaigns.create_action_cancel_send(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_create_resend</a>(...) -> Campaign</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L463-L503">create_action_create_resend</a>(...) -> Campaign</code></summary>
 <dl>
 <dd>
 
@@ -4173,7 +5779,7 @@ client.campaigns.create_action_create_resend(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_pause</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L505-L533">create_action_pause</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4246,7 +5852,7 @@ client.campaigns.create_action_pause(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_replicate</a>(...) -> Campaign</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L535-L566">create_action_replicate</a>(...) -> Campaign</code></summary>
 <dl>
 <dd>
 
@@ -4319,7 +5925,7 @@ client.campaigns.create_action_replicate(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_resume</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L568-L598">create_action_resume</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4392,7 +5998,7 @@ client.campaigns.create_action_resume(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_schedule</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L600-L656">create_action_schedule</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4491,7 +6097,7 @@ client.campaigns.create_action_schedule(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_send</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L658-L686">create_action_send</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4564,7 +6170,7 @@ client.campaigns.create_action_send(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_test</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L688-L733">create_action_test</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4657,7 +6263,7 @@ client.campaigns.create_action_test(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_action_unschedule</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L735-L765">create_action_unschedule</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -4730,7 +6336,7 @@ client.campaigns.create_action_unschedule(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">get_content</a>(...) -> CampaignContent</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L767-L811">get_content</a>(...) -> CampaignContent</code></summary>
 <dl>
 <dd>
 
@@ -4819,7 +6425,7 @@ client.campaigns.get_content(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">upsert_content</a>(...) -> CampaignContent</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L813-L875">upsert_content</a>(...) -> CampaignContent</code></summary>
 <dl>
 <dd>
 
@@ -4900,7 +6506,7 @@ client.campaigns.upsert_content(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">list_feedback</a>(...) -> ListFeedbackCampaignsResponse</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L877-L921">list_feedback</a>(...) -> ListFeedbackCampaignsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4989,7 +6595,7 @@ client.campaigns.list_feedback(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">create_feedback</a>(...) -> CreateFeedbackCampaignsResponse</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L923-L972">create_feedback</a>(...) -> CreateFeedbackCampaignsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5087,7 +6693,7 @@ client.campaigns.create_feedback(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">get_feedback</a>(...) -> CampaignFeedback</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L974-L1023">get_feedback</a>(...) -> CampaignFeedback</code></summary>
 <dl>
 <dd>
 
@@ -5185,7 +6791,7 @@ client.campaigns.get_feedback(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">delete_feedback</a>(...)</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L1025-L1059">delete_feedback</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5267,7 +6873,7 @@ client.campaigns.delete_feedback(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">update_feedback</a>(...) -> CampaignFeedback</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L1061-L1119">update_feedback</a>(...) -> CampaignFeedback</code></summary>
 <dl>
 <dd>
 
@@ -5373,7 +6979,7 @@ client.campaigns.update_feedback(
 </dl>
 </details>
 
-<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py">list_send_checklist</a>(...) -> ListSendChecklistCampaignsResponse</code></summary>
+<details><summary><code>client.campaigns.<a href="src/mailchimp_marketing/campaigns/client.py#L1121-L1165">list_send_checklist</a>(...) -> ListSendChecklistCampaignsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5462,8 +7068,8 @@ client.campaigns.list_send_checklist(
 </dl>
 </details>
 
-## ConnectedSites
-<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py">list</a>(...) -> ListConnectedSitesResponse</code></summary>
+## connected-sites
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L47-L97">list</a>(...) -> ListConnectedSitesResponse</code></summary>
 <dl>
 <dd>
 
@@ -5558,7 +7164,7 @@ client.connected_sites.list()
 </dl>
 </details>
 
-<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py">create</a>(...) -> ConnectedSite</code></summary>
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L99-L144">create</a>(...) -> ConnectedSite</code></summary>
 <dl>
 <dd>
 
@@ -5628,6 +7234,14 @@ client.connected_sites.create(
 <dl>
 <dd>
 
+**list_id:** `typing.Optional[str]` — The unique identifier for the list associated with the connected site. Optional on create. Required before enabling the Mailchimp tracking pixel.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -5640,7 +7254,7 @@ client.connected_sites.create(
 </dl>
 </details>
 
-<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py">get</a>(...) -> ConnectedSite</code></summary>
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L146-L190">get</a>(...) -> ConnectedSite</code></summary>
 <dl>
 <dd>
 
@@ -5729,7 +7343,7 @@ client.connected_sites.get(
 </dl>
 </details>
 
-<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L192-L220">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5802,7 +7416,89 @@ client.connected_sites.delete(
 </dl>
 </details>
 
-<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py">create_action_verify_script_installation</a>(...)</code></summary>
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L222-L259">patch_connected_sites_id</a>(...) -> ConnectedSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.connected_sites.patch_connected_sites_id(
+    connected_site_id="connected_site_id",
+    list_id="1a2df69511",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connected_site_id:** `str` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**list_id:** `str` — The unique identifier for the list associated with the connected site. Required before enabling the Mailchimp tracking pixel. Can only be set for connected sites that aren't linked to an e-commerce store.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L261-L293">create_action_verify_script_installation</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -5875,8 +7571,154 @@ client.connected_sites.create_action_verify_script_installation(
 </dl>
 </details>
 
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L295-L327">post_connected_sites_id_actions_enable_pixel</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.connected_sites.post_connected_sites_id_actions_enable_pixel(
+    connected_site_id="connected_site_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connected_site_id:** `str` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connected_sites.<a href="src/mailchimp_marketing/connected_sites/client.py#L329-L361">post_connected_sites_id_actions_disable_pixel</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from mailchimp_marketing import MailchimpClient
+from mailchimp_marketing.environment import MailchimpClientEnvironment
+
+client = MailchimpClient(
+    token="<token>",
+    environment=MailchimpClientEnvironment.DEFAULT,
+)
+
+client.connected_sites.post_connected_sites_id_actions_disable_pixel(
+    connected_site_id="connected_site_id",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**connected_site_id:** `str` — The unique identifier for the site.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## conversations
-<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py">list</a>(...) -> ListConversationsResponse</code></summary>
+<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py#L49-L118">list</a>(...) -> ListConversationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5995,7 +7837,7 @@ client.conversations.list()
 </dl>
 </details>
 
-<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py">get</a>(...) -> Conversation</code></summary>
+<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py#L120-L164">get</a>(...) -> Conversation</code></summary>
 <dl>
 <dd>
 
@@ -6084,7 +7926,7 @@ client.conversations.get(
 </dl>
 </details>
 
-<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py">list_messages</a>(...) -> ListMessagesConversationsResponse</code></summary>
+<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py#L166-L228">list_messages</a>(...) -> ListMessagesConversationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -6197,7 +8039,7 @@ client.conversations.list_messages(
 </dl>
 </details>
 
-<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py">get_message</a>(...) -> ConversationMessage</code></summary>
+<details><summary><code>client.conversations.<a href="src/mailchimp_marketing/conversations/client.py#L230-L279">get_message</a>(...) -> ConversationMessage</code></summary>
 <dl>
 <dd>
 
@@ -6296,7 +8138,7 @@ client.conversations.get_message(
 </details>
 
 ## CustomerJourneys
-<details><summary><code>client.customer_journeys.<a href="src/mailchimp_marketing/customer_journeys/client.py">create_journey_step_action_trigger</a>(...)</code></summary>
+<details><summary><code>client.customer_journeys.<a href="src/mailchimp_marketing/customer_journeys/client.py#L44-L89">create_journey_step_action_trigger</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -6388,7 +8230,7 @@ client.customer_journeys.create_journey_step_action_trigger(
 </details>
 
 ## ecommerce
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list</a>() -> ListEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L150-L174">list</a>() -> ListEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6451,7 +8293,7 @@ client.ecommerce.list()
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_orders</a>(...) -> ListOrdersEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L176-L250">list_orders</a>(...) -> ListOrdersEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6578,7 +8420,7 @@ client.ecommerce.list_orders()
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_stores</a>(...) -> ListStoresEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L252-L302">list_stores</a>(...) -> ListStoresEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -6673,7 +8515,7 @@ client.ecommerce.list_stores()
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store</a>(...) -> ECommerceStore</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L304-L404">create_store</a>(...) -> ECommerceStore</code></summary>
 <dl>
 <dd>
 
@@ -6845,7 +8687,7 @@ client.ecommerce.create_store(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store</a>(...) -> ECommerceStore</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L406-L450">get_store</a>(...) -> ECommerceStore</code></summary>
 <dl>
 <dd>
 
@@ -6934,7 +8776,7 @@ client.ecommerce.get_store(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L452-L480">delete_store</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -7007,7 +8849,7 @@ client.ecommerce.delete_store(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store</a>(...) -> ECommerceStore</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L482-L574">update_store</a>(...) -> ECommerceStore</code></summary>
 <dl>
 <dd>
 
@@ -7168,7 +9010,7 @@ client.ecommerce.update_store(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_carts</a>(...) -> ListStoreCartsEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L576-L637">list_store_carts</a>(...) -> ListStoreCartsEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -7273,7 +9115,7 @@ client.ecommerce.list_store_carts(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_cart</a>(...) -> ECommerceCart</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L639-L731">create_store_cart</a>(...) -> ECommerceCart</code></summary>
 <dl>
 <dd>
 
@@ -7426,7 +9268,7 @@ client.ecommerce.create_store_cart(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_cart</a>(...) -> ECommerceCart</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L733-L782">get_store_cart</a>(...) -> ECommerceCart</code></summary>
 <dl>
 <dd>
 
@@ -7524,7 +9366,7 @@ client.ecommerce.get_store_cart(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_cart</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L784-L818">delete_store_cart</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -7606,7 +9448,7 @@ client.ecommerce.delete_store_cart(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_cart</a>(...) -> ECommerceCart</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L820-L900">update_store_cart</a>(...) -> ECommerceCart</code></summary>
 <dl>
 <dd>
 
@@ -7752,7 +9594,7 @@ client.ecommerce.update_store_cart(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_cart_lines</a>(...) -> ListStoreCartLinesEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L902-L969">list_store_cart_lines</a>(...) -> ListStoreCartLinesEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -7866,7 +9708,7 @@ client.ecommerce.list_store_cart_lines(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_cart_line</a>(...) -> ECommerceCartLineItem</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L971-L1043">create_store_cart_line</a>(...) -> ECommerceCartLineItem</code></summary>
 <dl>
 <dd>
 
@@ -7993,7 +9835,7 @@ client.ecommerce.create_store_cart_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_cart_line</a>(...) -> ECommerceCartLineItem</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1045-L1099">get_store_cart_line</a>(...) -> ECommerceCartLineItem</code></summary>
 <dl>
 <dd>
 
@@ -8100,7 +9942,7 @@ client.ecommerce.get_store_cart_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_cart_line</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1101-L1139">delete_store_cart_line</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -8191,7 +10033,7 @@ client.ecommerce.delete_store_cart_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_cart_line</a>(...) -> ECommerceCartLineItem</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1141-L1209">update_store_cart_line</a>(...) -> ECommerceCartLineItem</code></summary>
 <dl>
 <dd>
 
@@ -8314,7 +10156,7 @@ client.ecommerce.update_store_cart_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_customers</a>(...) -> ListStoreCustomersEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1211-L1277">list_store_customers</a>(...) -> ListStoreCustomersEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -8427,7 +10269,7 @@ client.ecommerce.list_store_customers(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_customer</a>(...) -> ECommerceCustomer</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1279-L1362">create_store_customer</a>(...) -> ECommerceCustomer</code></summary>
 <dl>
 <dd>
 
@@ -8574,7 +10416,7 @@ client.ecommerce.create_store_customer(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_customer</a>(...) -> ECommerceCustomer</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1364-L1413">get_store_customer</a>(...) -> ECommerceCustomer</code></summary>
 <dl>
 <dd>
 
@@ -8672,7 +10514,7 @@ client.ecommerce.get_store_customer(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">upsert_store_customer</a>(...) -> ECommerceCustomer</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1415-L1502">upsert_store_customer</a>(...) -> ECommerceCustomer</code></summary>
 <dl>
 <dd>
 
@@ -8826,7 +10668,7 @@ client.ecommerce.upsert_store_customer(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_customer</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1504-L1538">delete_store_customer</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -8908,7 +10750,7 @@ client.ecommerce.delete_store_customer(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_customer</a>(...) -> ECommerceCustomer</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1540-L1617">update_store_customer</a>(...) -> ECommerceCustomer</code></summary>
 <dl>
 <dd>
 
@@ -8998,7 +10840,7 @@ client.ecommerce.update_store_customer(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_orders</a>(...) -> ListStoreOrdersEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1619-L1700">list_store_orders</a>(...) -> ListStoreOrdersEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -9135,7 +10977,7 @@ client.ecommerce.list_store_orders(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_order</a>(...) -> ECommerceOrder</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1702-L1877">create_store_order</a>(...) -> ECommerceOrder</code></summary>
 <dl>
 <dd>
 
@@ -9424,7 +11266,7 @@ client.ecommerce.create_store_order(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_order</a>(...) -> ECommerceOrder</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1879-L1928">get_store_order</a>(...) -> ECommerceOrder</code></summary>
 <dl>
 <dd>
 
@@ -9522,7 +11364,7 @@ client.ecommerce.get_store_order(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_order</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1930-L1964">delete_store_order</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -9604,7 +11446,7 @@ client.ecommerce.delete_store_order(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_order</a>(...) -> ECommerceOrder</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L1966-L2129">update_store_order</a>(...) -> ECommerceOrder</code></summary>
 <dl>
 <dd>
 
@@ -9886,7 +11728,7 @@ client.ecommerce.update_store_order(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_order_lines</a>(...) -> ListStoreOrderLinesEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2131-L2198">list_store_order_lines</a>(...) -> ListStoreOrderLinesEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -10000,7 +11842,7 @@ client.ecommerce.list_store_order_lines(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_order_line</a>(...) -> ECommerceOrderLineItem</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2200-L2280">create_store_order_line</a>(...) -> ECommerceOrderLineItem</code></summary>
 <dl>
 <dd>
 
@@ -10143,7 +11985,7 @@ client.ecommerce.create_store_order_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_order_line</a>(...) -> ECommerceOrderLineItem</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2282-L2336">get_store_order_line</a>(...) -> ECommerceOrderLineItem</code></summary>
 <dl>
 <dd>
 
@@ -10250,7 +12092,7 @@ client.ecommerce.get_store_order_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_order_line</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2338-L2378">delete_store_order_line</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -10341,7 +12183,7 @@ client.ecommerce.delete_store_order_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_order_line</a>(...) -> ECommerceOrderLineItem</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2380-L2457">update_store_order_line</a>(...) -> ECommerceOrderLineItem</code></summary>
 <dl>
 <dd>
 
@@ -10480,7 +12322,7 @@ client.ecommerce.update_store_order_line(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_products</a>(...) -> ListStoreProductsEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2459-L2520">list_store_products</a>(...) -> ListStoreProductsEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -10585,7 +12427,7 @@ client.ecommerce.list_store_products(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_product</a>(...) -> ECommerceProduct</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2522-L2625">create_store_product</a>(...) -> ECommerceProduct</code></summary>
 <dl>
 <dd>
 
@@ -10674,7 +12516,7 @@ client.ecommerce.create_store_product(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_product</a>(...) -> ECommerceProduct</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2627-L2676">get_store_product</a>(...) -> ECommerceProduct</code></summary>
 <dl>
 <dd>
 
@@ -10772,7 +12614,7 @@ client.ecommerce.get_store_product(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">upsert_store_product</a>(...) -> ECommerceProduct</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2678-L2777">upsert_store_product</a>(...) -> ECommerceProduct</code></summary>
 <dl>
 <dd>
 
@@ -10943,7 +12785,7 @@ client.ecommerce.upsert_store_product(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_product</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2779-L2813">delete_store_product</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -11025,7 +12867,7 @@ client.ecommerce.delete_store_product(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_product</a>(...) -> ECommerceProduct</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2815-L2913">update_store_product</a>(...) -> ECommerceProduct</code></summary>
 <dl>
 <dd>
 
@@ -11195,7 +13037,7 @@ client.ecommerce.update_store_product(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_product_images</a>(...) -> ListStoreProductImagesEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2915-L2982">list_store_product_images</a>(...) -> ListStoreProductImagesEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -11309,7 +13151,7 @@ client.ecommerce.list_store_product_images(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_product_image</a>(...) -> CreateStoreProductImageEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L2984-L3039">create_store_product_image</a>(...) -> CreateStoreProductImageEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -11417,7 +13259,7 @@ client.ecommerce.create_store_product_image(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_product_image</a>(...) -> GetStoreProductImageEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3041-L3100">get_store_product_image</a>(...) -> GetStoreProductImageEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -11524,7 +13366,7 @@ client.ecommerce.get_store_product_image(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_product_image</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3102-L3142">delete_store_product_image</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -11615,7 +13457,7 @@ client.ecommerce.delete_store_product_image(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_product_image</a>(...) -> UpdateStoreProductImageEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3144-L3202">update_store_product_image</a>(...) -> UpdateStoreProductImageEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -11730,7 +13572,7 @@ client.ecommerce.update_store_product_image(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_product_variants</a>(...) -> ListStoreProductVariantsEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3204-L3271">list_store_product_variants</a>(...) -> ListStoreProductVariantsEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -11844,7 +13686,7 @@ client.ecommerce.list_store_product_variants(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3273-L3362">create_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
 <dl>
 <dd>
 
@@ -12000,7 +13842,7 @@ client.ecommerce.create_store_product_variant(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3364-L3423">get_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
 <dl>
 <dd>
 
@@ -12107,7 +13949,7 @@ client.ecommerce.get_store_product_variant(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">upsert_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3425-L3518">upsert_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
 <dl>
 <dd>
 
@@ -12270,7 +14112,7 @@ client.ecommerce.upsert_store_product_variant(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_product_variant</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3520-L3565">delete_store_product_variant</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -12361,7 +14203,7 @@ client.ecommerce.delete_store_product_variant(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3567-L3655">update_store_product_variant</a>(...) -> ECommerceProductVariant</code></summary>
 <dl>
 <dd>
 
@@ -12516,7 +14358,7 @@ client.ecommerce.update_store_product_variant(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_promo_rules</a>(...) -> ListStorePromoRulesEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3657-L3718">list_store_promo_rules</a>(...) -> ListStorePromoRulesEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -12621,7 +14463,7 @@ client.ecommerce.list_store_promo_rules(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_promo_rule</a>(...) -> ECommercePromoRule</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3720-L3814">create_store_promo_rule</a>(...) -> ECommercePromoRule</code></summary>
 <dl>
 <dd>
 
@@ -12787,7 +14629,7 @@ client.ecommerce.create_store_promo_rule(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_promo_rule</a>(...) -> ECommercePromoRule</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3816-L3865">get_store_promo_rule</a>(...) -> ECommercePromoRule</code></summary>
 <dl>
 <dd>
 
@@ -12885,7 +14727,7 @@ client.ecommerce.get_store_promo_rule(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_promo_rule</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3867-L3901">delete_store_promo_rule</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -12967,7 +14809,7 @@ client.ecommerce.delete_store_promo_rule(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_promo_rule</a>(...) -> ECommercePromoRule</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L3903-L3998">update_store_promo_rule</a>(...) -> ECommercePromoRule</code></summary>
 <dl>
 <dd>
 
@@ -13137,7 +14979,7 @@ client.ecommerce.update_store_promo_rule(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">list_store_promo_rule_promo_codes</a>(...) -> ListStorePromoRulePromoCodesEcommerceResponse</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L4000-L4067">list_store_promo_rule_promo_codes</a>(...) -> ListStorePromoRulePromoCodesEcommerceResponse</code></summary>
 <dl>
 <dd>
 
@@ -13251,7 +15093,7 @@ client.ecommerce.list_store_promo_rule_promo_codes(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">create_store_promo_rule_promo_code</a>(...) -> ECommercePromoCode</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L4069-L4150">create_store_promo_rule_promo_code</a>(...) -> ECommercePromoCode</code></summary>
 <dl>
 <dd>
 
@@ -13392,7 +15234,7 @@ client.ecommerce.create_store_promo_rule_promo_code(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">get_store_promo_rule_promo_code</a>(...) -> ECommercePromoCode</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L4152-L4211">get_store_promo_rule_promo_code</a>(...) -> ECommercePromoCode</code></summary>
 <dl>
 <dd>
 
@@ -13499,7 +15341,7 @@ client.ecommerce.get_store_promo_rule_promo_code(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">delete_store_promo_rule_promo_code</a>(...)</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L4213-L4258">delete_store_promo_rule_promo_code</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -13590,7 +15432,7 @@ client.ecommerce.delete_store_promo_rule_promo_code(
 </dl>
 </details>
 
-<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py">update_store_promo_rule_promo_code</a>(...) -> ECommercePromoCode</code></summary>
+<details><summary><code>client.ecommerce.<a href="src/mailchimp_marketing/ecommerce/client.py#L4260-L4344">update_store_promo_rule_promo_code</a>(...) -> ECommercePromoCode</code></summary>
 <dl>
 <dd>
 
@@ -13738,7 +15580,7 @@ client.ecommerce.update_store_promo_rule_promo_code(
 </details>
 
 ## FacebookAds
-<details><summary><code>client.facebook_ads.<a href="src/mailchimp_marketing/facebook_ads/client.py">list</a>(...) -> ListFacebookAdsResponse</code></summary>
+<details><summary><code>client.facebook_ads.<a href="src/mailchimp_marketing/facebook_ads/client.py#L46-L110">list</a>(...) -> ListFacebookAdsResponse</code></summary>
 <dl>
 <dd>
 
@@ -13849,7 +15691,7 @@ client.facebook_ads.list()
 </dl>
 </details>
 
-<details><summary><code>client.facebook_ads.<a href="src/mailchimp_marketing/facebook_ads/client.py">get</a>(...) -> FacebookAds</code></summary>
+<details><summary><code>client.facebook_ads.<a href="src/mailchimp_marketing/facebook_ads/client.py#L112-L156">get</a>(...) -> FacebookAds</code></summary>
 <dl>
 <dd>
 
@@ -13939,7 +15781,7 @@ client.facebook_ads.get(
 </details>
 
 ## FileManager
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">list</a>() -> typing.List[ListFileManagerResponseItem]</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L58-L84">list</a>() -> typing.List[ListFileManagerResponseItem]</code></summary>
 <dl>
 <dd>
 
@@ -14002,7 +15844,7 @@ client.file_manager.list()
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">list_files</a>(...) -> ListFilesFileManagerResponse</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L86-L170">list_files</a>(...) -> ListFilesFileManagerResponse</code></summary>
 <dl>
 <dd>
 
@@ -14145,7 +15987,7 @@ client.file_manager.list_files()
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">create_file</a>(...) -> GalleryFile</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L172-L217">create_file</a>(...) -> GalleryFile</code></summary>
 <dl>
 <dd>
 
@@ -14235,7 +16077,7 @@ client.file_manager.create_file(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">get_file</a>(...) -> GalleryFile</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L219-L263">get_file</a>(...) -> GalleryFile</code></summary>
 <dl>
 <dd>
 
@@ -14324,7 +16166,7 @@ client.file_manager.get_file(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">delete_file</a>(...)</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L265-L293">delete_file</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -14397,7 +16239,7 @@ client.file_manager.delete_file(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">update_file</a>(...) -> GalleryFile</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L295-L339">update_file</a>(...) -> GalleryFile</code></summary>
 <dl>
 <dd>
 
@@ -14486,7 +16328,7 @@ client.file_manager.update_file(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">list_folders</a>(...) -> ListFoldersFileManagerResponse</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L341-L410">list_folders</a>(...) -> ListFoldersFileManagerResponse</code></summary>
 <dl>
 <dd>
 
@@ -14605,7 +16447,7 @@ client.file_manager.list_folders()
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">create_folder</a>(...) -> CreateFolderFileManagerResponse</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L412-L443">create_folder</a>(...) -> CreateFolderFileManagerResponse</code></summary>
 <dl>
 <dd>
 
@@ -14678,7 +16520,7 @@ client.file_manager.create_folder(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">get_folder</a>(...) -> GetFolderFileManagerResponse</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L445-L489">get_folder</a>(...) -> GetFolderFileManagerResponse</code></summary>
 <dl>
 <dd>
 
@@ -14767,7 +16609,7 @@ client.file_manager.get_folder(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">delete_folder</a>(...)</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L491-L519">delete_folder</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -14840,7 +16682,7 @@ client.file_manager.delete_folder(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">update_folder</a>(...) -> UpdateFolderFileManagerResponse</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L521-L556">update_folder</a>(...) -> UpdateFolderFileManagerResponse</code></summary>
 <dl>
 <dd>
 
@@ -14922,7 +16764,7 @@ client.file_manager.update_folder(
 </dl>
 </details>
 
-<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py">list_folder_files</a>(...) -> ListFolderFilesFileManagerResponse</code></summary>
+<details><summary><code>client.file_manager.<a href="src/mailchimp_marketing/file_manager/client.py#L558-L649">list_folder_files</a>(...) -> ListFolderFilesFileManagerResponse</code></summary>
 <dl>
 <dd>
 
@@ -15076,7 +16918,7 @@ client.file_manager.list_folder_files(
 </details>
 
 ## LandingPages
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">list</a>(...) -> ListLandingPagesResponse</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L52-L107">list</a>(...) -> ListLandingPagesResponse</code></summary>
 <dl>
 <dd>
 
@@ -15179,7 +17021,7 @@ client.landing_pages.list()
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">create</a>(...) -> LandingPage</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L109-L184">create</a>(...) -> LandingPage</code></summary>
 <dl>
 <dd>
 
@@ -15314,7 +17156,7 @@ client.landing_pages.create()
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">get</a>(...) -> LandingPage</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L186-L230">get</a>(...) -> LandingPage</code></summary>
 <dl>
 <dd>
 
@@ -15403,7 +17245,7 @@ client.landing_pages.get(
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L232-L260">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -15476,7 +17318,7 @@ client.landing_pages.delete(
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">update</a>(...) -> LandingPage</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L262-L329">update</a>(...) -> LandingPage</code></summary>
 <dl>
 <dd>
 
@@ -15597,7 +17439,7 @@ client.landing_pages.update(
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">create_action_publish</a>(...)</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L331-L359">create_action_publish</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -15670,7 +17512,7 @@ client.landing_pages.create_action_publish(
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">create_action_unpublish</a>(...)</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L361-L389">create_action_unpublish</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -15743,7 +17585,7 @@ client.landing_pages.create_action_unpublish(
 </dl>
 </details>
 
-<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py">list_content</a>(...) -> ListContentLandingPagesResponse</code></summary>
+<details><summary><code>client.landing_pages.<a href="src/mailchimp_marketing/landing_pages/client.py#L391-L435">list_content</a>(...) -> ListContentLandingPagesResponse</code></summary>
 <dl>
 <dd>
 
@@ -15833,7 +17675,7 @@ client.landing_pages.list_content(
 </details>
 
 ## lists
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list</a>(...) -> ListListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L148-L247">list</a>(...) -> ListListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -16000,7 +17842,7 @@ client.lists.list()
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create</a>(...) -> SubscriberList</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L249-L349">create</a>(...) -> SubscriberList</code></summary>
 <dl>
 <dd>
 
@@ -16160,7 +18002,7 @@ client.lists.create(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get</a>(...) -> SubscriberList</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L351-L403">get</a>(...) -> SubscriberList</code></summary>
 <dl>
 <dd>
 
@@ -16257,7 +18099,7 @@ client.lists.get(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">batch_subscribe_or_unsubscribe</a>(...) -> BatchSubscribeOrUnsubscribeListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L405-L468">batch_subscribe_or_unsubscribe</a>(...) -> BatchSubscribeOrUnsubscribeListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -16371,7 +18213,7 @@ client.lists.batch_subscribe_or_unsubscribe(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L470-L498">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -16444,7 +18286,7 @@ client.lists.delete(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update</a>(...) -> SubscriberList</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L500-L587">update</a>(...) -> SubscriberList</code></summary>
 <dl>
 <dd>
 
@@ -16597,7 +18439,7 @@ client.lists.update(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_abuse_reports</a>(...) -> ListAbuseReportsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L589-L650">list_abuse_reports</a>(...) -> ListAbuseReportsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -16702,7 +18544,7 @@ client.lists.list_abuse_reports(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_abuse_report</a>(...) -> ListsAbuseReports</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L652-L715">get_abuse_report</a>(...) -> ListsAbuseReports</code></summary>
 <dl>
 <dd>
 
@@ -16816,7 +18658,7 @@ client.lists.get_abuse_report(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_activity</a>(...) -> ListActivityListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L717-L778">list_activity</a>(...) -> ListActivityListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -16921,7 +18763,7 @@ client.lists.list_activity(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_clients</a>(...) -> ListClientsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L780-L824">list_clients</a>(...) -> ListClientsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -17010,7 +18852,7 @@ client.lists.list_clients(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_growth_history</a>(...) -> ListGrowthHistoryListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L826-L897">list_growth_history</a>(...) -> ListGrowthHistoryListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -17131,7 +18973,7 @@ client.lists.list_growth_history(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_growth_history</a>(...) -> GrowthHistory</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L899-L948">get_growth_history</a>(...) -> GrowthHistory</code></summary>
 <dl>
 <dd>
 
@@ -17229,7 +19071,7 @@ client.lists.get_growth_history(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_interest_categories</a>(...) -> ListInterestCategoriesListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L950-L1026">list_interest_categories</a>(...) -> ListInterestCategoriesListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -17358,7 +19200,7 @@ client.lists.list_interest_categories(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_interest_category</a>(...) -> InterestCategory</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1028-L1078">create_interest_category</a>(...) -> InterestCategory</code></summary>
 <dl>
 <dd>
 
@@ -17457,7 +19299,7 @@ client.lists.create_interest_category(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_interest_category</a>(...) -> InterestCategory</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1080-L1129">get_interest_category</a>(...) -> InterestCategory</code></summary>
 <dl>
 <dd>
 
@@ -17555,7 +19397,7 @@ client.lists.get_interest_category(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_interest_category</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1131-L1167">delete_interest_category</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -17637,7 +19479,7 @@ client.lists.delete_interest_category(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_interest_category</a>(...) -> InterestCategory</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1169-L1227">update_interest_category</a>(...) -> InterestCategory</code></summary>
 <dl>
 <dd>
 
@@ -17743,7 +19585,7 @@ client.lists.update_interest_category(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_interest_category_interests</a>(...) -> ListInterestCategoryInterestsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1229-L1296">list_interest_category_interests</a>(...) -> ListInterestCategoryInterestsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -17857,7 +19699,7 @@ client.lists.list_interest_category_interests(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_interest_category_interest</a>(...) -> Interest</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1298-L1348">create_interest_category_interest</a>(...) -> Interest</code></summary>
 <dl>
 <dd>
 
@@ -17956,7 +19798,7 @@ client.lists.create_interest_category_interest(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_interest_category_interest</a>(...) -> Interest</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1350-L1409">get_interest_category_interest</a>(...) -> Interest</code></summary>
 <dl>
 <dd>
 
@@ -18063,7 +19905,7 @@ client.lists.get_interest_category_interest(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_interest_category_interest</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1411-L1456">delete_interest_category_interest</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -18154,7 +19996,7 @@ client.lists.delete_interest_category_interest(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_interest_category_interest</a>(...) -> Interest</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1458-L1517">update_interest_category_interest</a>(...) -> Interest</code></summary>
 <dl>
 <dd>
 
@@ -18261,7 +20103,7 @@ client.lists.update_interest_category_interest(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_locations</a>(...) -> ListLocationsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1519-L1563">list_locations</a>(...) -> ListLocationsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -18350,7 +20192,7 @@ client.lists.list_locations(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_members</a>(...) -> ListMembersListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1565-L1701">list_members</a>(...) -> ListMembersListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -18575,7 +20417,7 @@ client.lists.list_members(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_member</a>(...) -> ListMembers</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1703-L1817">create_member</a>(...) -> ListMembers</code></summary>
 <dl>
 <dd>
 
@@ -18770,7 +20612,7 @@ client.lists.create_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_member</a>(...) -> ListMembers</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1819-L1868">get_member</a>(...) -> ListMembers</code></summary>
 <dl>
 <dd>
 
@@ -18868,7 +20710,7 @@ client.lists.get_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">upsert_member</a>(...) -> ListMembers</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1870-L1994">upsert_member</a>(...) -> ListMembers</code></summary>
 <dl>
 <dd>
 
@@ -19079,7 +20921,7 @@ client.lists.upsert_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_member</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L1996-L2030">delete_member</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -19161,7 +21003,7 @@ client.lists.delete_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_member</a>(...) -> ListMembers</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2032-L2145">update_member</a>(...) -> ListMembers</code></summary>
 <dl>
 <dd>
 
@@ -19355,7 +21197,7 @@ client.lists.update_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_member_action_delete_permanent</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2147-L2183">create_member_action_delete_permanent</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -19437,7 +21279,7 @@ client.lists.create_member_action_delete_permanent(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_member_activity</a>(...) -> ListMemberActivityListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2185-L2247">list_member_activity</a>(...) -> ListMemberActivityListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -19543,7 +21385,7 @@ client.lists.list_member_activity(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_member_activity_feed</a>(...) -> ListMemberActivityFeedListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2249-L2326">list_member_activity_feed</a>(...) -> ListMemberActivityFeedListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -19665,7 +21507,7 @@ client.lists.list_member_activity_feed(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_member_events</a>(...) -> ListMemberEventsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2328-L2395">list_member_events</a>(...) -> ListMemberEventsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -19779,7 +21621,7 @@ client.lists.list_member_events(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_member_event</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2397-L2460">create_member_event</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -19894,7 +21736,7 @@ client.lists.create_member_event(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_member_goals</a>(...) -> ListMemberGoalsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2462-L2511">list_member_goals</a>(...) -> ListMemberGoalsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -19992,7 +21834,7 @@ client.lists.list_member_goals(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_member_notes</a>(...) -> ListMemberNotesListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2513-L2590">list_member_notes</a>(...) -> ListMemberNotesListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -20122,7 +21964,7 @@ client.lists.list_member_notes(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_member_note</a>(...) -> MemberNotes</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2592-L2633">create_member_note</a>(...) -> MemberNotes</code></summary>
 <dl>
 <dd>
 
@@ -20160,6 +22002,7 @@ client = MailchimpClient(
 client.lists.create_member_note(
     list_id="list_id",
     subscriber_hash="subscriber_hash",
+    note="note",
 )
 
 ```
@@ -20192,7 +22035,7 @@ client.lists.create_member_note(
 <dl>
 <dd>
 
-**note:** `typing.Optional[str]` — The content of the note. Note length is limited to 1,000 characters.
+**note:** `str` — The content of the note. Note length is limited to 1,000 characters.
     
 </dd>
 </dl>
@@ -20212,7 +22055,7 @@ client.lists.create_member_note(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_member_note</a>(...) -> MemberNotes</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2635-L2694">get_member_note</a>(...) -> MemberNotes</code></summary>
 <dl>
 <dd>
 
@@ -20319,7 +22162,7 @@ client.lists.get_member_note(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_member_note</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2696-L2741">delete_member_note</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -20410,7 +22253,7 @@ client.lists.delete_member_note(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_member_note</a>(...) -> MemberNotes</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2743-L2793">update_member_note</a>(...) -> MemberNotes</code></summary>
 <dl>
 <dd>
 
@@ -20509,7 +22352,7 @@ client.lists.update_member_note(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_member_tags</a>(...) -> ListMemberTagsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2795-L2862">list_member_tags</a>(...) -> ListMemberTagsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -20623,7 +22466,7 @@ client.lists.list_member_tags(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_member_tag</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2864-L2919">create_member_tag</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -20728,7 +22571,7 @@ client.lists.create_member_tag(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_merge_fields</a>(...) -> ListMergeFieldsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2921-L2992">list_merge_fields</a>(...) -> ListMergeFieldsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -20849,7 +22692,7 @@ client.lists.list_merge_fields(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_merge_field</a>(...) -> MergeField</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L2994-L3078">create_merge_field</a>(...) -> MergeField</code></summary>
 <dl>
 <dd>
 
@@ -20996,7 +22839,7 @@ client.lists.create_merge_field(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_merge_field</a>(...) -> MergeField</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3080-L3129">get_merge_field</a>(...) -> MergeField</code></summary>
 <dl>
 <dd>
 
@@ -21094,7 +22937,7 @@ client.lists.get_merge_field(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_merge_field</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3131-L3165">delete_merge_field</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -21176,7 +23019,7 @@ client.lists.delete_merge_field(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_merge_field</a>(...) -> MergeField</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3167-L3250">update_merge_field</a>(...) -> MergeField</code></summary>
 <dl>
 <dd>
 
@@ -21322,7 +23165,7 @@ client.lists.update_merge_field(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_segments</a>(...) -> ListSegmentsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3252-L3358">list_segments</a>(...) -> ListSegmentsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -21499,7 +23342,7 @@ client.lists.list_segments(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_segment</a>(...) -> List</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3360-L3409">create_segment</a>(...) -> List</code></summary>
 <dl>
 <dd>
 
@@ -21597,7 +23440,7 @@ client.lists.create_segment(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_segment</a>(...) -> List</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3411-L3479">get_segment</a>(...) -> List</code></summary>
 <dl>
 <dd>
 
@@ -21719,7 +23562,7 @@ client.lists.get_segment(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">batch_add_or_remove_members</a>(...) -> BatchAddOrRemoveMembersListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3481-L3534">batch_add_or_remove_members</a>(...) -> BatchAddOrRemoveMembersListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -21817,7 +23660,7 @@ client.lists.batch_add_or_remove_members(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_segment</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3536-L3570">delete_segment</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -21899,7 +23742,7 @@ client.lists.delete_segment(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_segment</a>(...) -> List</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3572-L3630">update_segment</a>(...) -> List</code></summary>
 <dl>
 <dd>
 
@@ -22005,7 +23848,7 @@ client.lists.update_segment(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_segment_members</a>(...) -> ListSegmentMembersListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3632-L3714">list_segment_members</a>(...) -> ListSegmentMembersListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -22143,7 +23986,7 @@ client.lists.list_segment_members(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_segment_member</a>(...) -> ListsSegmentsMembers</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3716-L3762">create_segment_member</a>(...) -> ListsSegmentsMembers</code></summary>
 <dl>
 <dd>
 
@@ -22234,7 +24077,7 @@ client.lists.create_segment_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_segment_member</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3764-L3809">delete_segment_member</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -22325,7 +24168,7 @@ client.lists.delete_segment_member(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_signup_forms</a>(...) -> ListSignupFormsListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3811-L3842">list_signup_forms</a>(...) -> ListSignupFormsListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -22398,7 +24241,7 @@ client.lists.list_signup_forms(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_signup_form</a>(...) -> SignupForm</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3844-L3892">create_signup_form</a>(...) -> SignupForm</code></summary>
 <dl>
 <dd>
 
@@ -22495,7 +24338,7 @@ client.lists.create_signup_form(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_surveys</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3894-L3923">list_surveys</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -22568,7 +24411,7 @@ client.lists.list_surveys(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_survey</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3925-L3969">create_survey</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -22657,7 +24500,7 @@ client.lists.create_survey(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_survey</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L3971-L4006">get_survey</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -22739,7 +24582,7 @@ client.lists.get_survey(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_survey</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4008-L4042">delete_survey</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -22821,7 +24664,7 @@ client.lists.delete_survey(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_survey</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4044-L4102">update_survey</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -22927,7 +24770,7 @@ client.lists.update_survey(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_list_survey_action_replicate</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4104-L4153">create_list_survey_action_replicate</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -23025,7 +24868,7 @@ client.lists.create_list_survey_action_replicate(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_tag_search</a>(...) -> ListTagSearchListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4155-L4193">list_tag_search</a>(...) -> ListTagSearchListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -23106,7 +24949,7 @@ client.lists.list_tag_search(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">list_webhooks</a>(...) -> ListWebhooksListsResponse</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4195-L4226">list_webhooks</a>(...) -> ListWebhooksListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -23179,7 +25022,7 @@ client.lists.list_webhooks(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">create_webhook</a>(...) -> ListWebhooks</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4228-L4276">create_webhook</a>(...) -> CreateWebhookListsResponse</code></summary>
 <dl>
 <dd>
 
@@ -23260,7 +25103,7 @@ client.lists.create_webhook(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">get_webhook</a>(...) -> ListWebhooks</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4278-L4313">get_webhook</a>(...) -> ListWebhooks</code></summary>
 <dl>
 <dd>
 
@@ -23342,7 +25185,7 @@ client.lists.get_webhook(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">delete_webhook</a>(...)</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4315-L4349">delete_webhook</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -23424,7 +25267,7 @@ client.lists.delete_webhook(
 </dl>
 </details>
 
-<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py">update_webhook</a>(...) -> ListWebhooks</code></summary>
+<details><summary><code>client.lists.<a href="src/mailchimp_marketing/lists/client.py#L4351-L4404">update_webhook</a>(...) -> ListWebhooks</code></summary>
 <dl>
 <dd>
 
@@ -23515,7 +25358,7 @@ client.lists.update_webhook(
 </details>
 
 ## surveys
-<details><summary><code>client.surveys.<a href="src/mailchimp_marketing/surveys/client.py">create_list_survey_action_create_email</a>(...) -> Campaign</code></summary>
+<details><summary><code>client.surveys.<a href="src/mailchimp_marketing/surveys/client.py#L42-L79">create_list_survey_action_create_email</a>(...) -> Campaign</code></summary>
 <dl>
 <dd>
 
@@ -23597,7 +25440,7 @@ client.surveys.create_list_survey_action_create_email(
 </dl>
 </details>
 
-<details><summary><code>client.surveys.<a href="src/mailchimp_marketing/surveys/client.py">create_list_survey_action_publish</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.surveys.<a href="src/mailchimp_marketing/surveys/client.py#L81-L118">create_list_survey_action_publish</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -23679,7 +25522,7 @@ client.surveys.create_list_survey_action_publish(
 </dl>
 </details>
 
-<details><summary><code>client.surveys.<a href="src/mailchimp_marketing/surveys/client.py">create_list_survey_action_unpublish</a>(...) -> typing.Any</code></summary>
+<details><summary><code>client.surveys.<a href="src/mailchimp_marketing/surveys/client.py#L120-L157">create_list_survey_action_unpublish</a>(...) -> typing.Any</code></summary>
 <dl>
 <dd>
 
@@ -23762,7 +25605,7 @@ client.surveys.create_list_survey_action_unpublish(
 </details>
 
 ## ping
-<details><summary><code>client.ping.<a href="src/mailchimp_marketing/ping/client.py">list</a>() -> ListPingResponse</code></summary>
+<details><summary><code>client.ping.<a href="src/mailchimp_marketing/ping/client.py#L42-L66">list</a>() -> ListPingResponse</code></summary>
 <dl>
 <dd>
 
@@ -23826,7 +25669,7 @@ client.ping.list()
 </details>
 
 ## reporting
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list</a>() -> typing.List[ListReportingResponseItem]</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L72-L98">list</a>() -> typing.List[ListReportingResponseItem]</code></summary>
 <dl>
 <dd>
 
@@ -23889,7 +25732,7 @@ client.reporting.list()
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_facebook_ads</a>(...) -> ListFacebookAdsReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L100-L164">list_facebook_ads</a>(...) -> ListFacebookAdsReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24000,7 +25843,7 @@ client.reporting.list_facebook_ads()
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">get_facebook_ad</a>(...) -> ReportingFacebookAd</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L166-L210">get_facebook_ad</a>(...) -> ReportingFacebookAd</code></summary>
 <dl>
 <dd>
 
@@ -24089,7 +25932,7 @@ client.reporting.get_facebook_ad(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_facebook_ad_ecommerce_product_activity</a>(...) -> ListFacebookAdEcommerceProductActivityReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L212-L281">list_facebook_ad_ecommerce_product_activity</a>(...) -> ListFacebookAdEcommerceProductActivityReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24202,7 +26045,7 @@ client.reporting.list_facebook_ad_ecommerce_product_activity(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_landing_pages</a>(...) -> ListLandingPagesReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L283-L333">list_landing_pages</a>(...) -> ListLandingPagesReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24297,7 +26140,7 @@ client.reporting.list_landing_pages()
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">get_landing_page</a>(...) -> LandingPageReport</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L335-L379">get_landing_page</a>(...) -> LandingPageReport</code></summary>
 <dl>
 <dd>
 
@@ -24386,7 +26229,7 @@ client.reporting.get_landing_page(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_surveys</a>(...) -> ListSurveysReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L381-L431">list_surveys</a>(...) -> ListSurveysReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24481,7 +26324,7 @@ client.reporting.list_surveys()
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">get_survey</a>(...) -> GetSurveyReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L433-L477">get_survey</a>(...) -> GetSurveyReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24570,7 +26413,7 @@ client.reporting.get_survey(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_survey_questions</a>(...) -> ListSurveyQuestionsReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L479-L523">list_survey_questions</a>(...) -> ListSurveyQuestionsReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24659,7 +26502,7 @@ client.reporting.list_survey_questions(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">get_survey_question</a>(...) -> SurveyQuestionReport</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L525-L574">get_survey_question</a>(...) -> SurveyQuestionReport</code></summary>
 <dl>
 <dd>
 
@@ -24757,7 +26600,7 @@ client.reporting.get_survey_question(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_survey_question_answers</a>(...) -> ListSurveyQuestionAnswersReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L576-L636">list_survey_question_answers</a>(...) -> ListSurveyQuestionAnswersReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24863,7 +26706,7 @@ client.reporting.list_survey_question_answers(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">list_survey_responses</a>(...) -> ListSurveyResponsesReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L638-L700">list_survey_responses</a>(...) -> ListSurveyResponsesReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -24976,7 +26819,7 @@ client.reporting.list_survey_responses(
 </dl>
 </details>
 
-<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py">get_survey_respons</a>(...) -> GetSurveyResponsReportingResponse</code></summary>
+<details><summary><code>client.reporting.<a href="src/mailchimp_marketing/reporting/client.py#L702-L737">get_survey_respons</a>(...) -> GetSurveyResponsReportingResponse</code></summary>
 <dl>
 <dd>
 
@@ -25059,7 +26902,7 @@ client.reporting.get_survey_respons(
 </details>
 
 ## reports
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list</a>(...) -> ListReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L77-L146">list</a>(...) -> ListReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -25178,7 +27021,7 @@ client.reports.list()
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get</a>(...) -> CampaignReport</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L148-L192">get</a>(...) -> CampaignReport</code></summary>
 <dl>
 <dd>
 
@@ -25267,7 +27110,7 @@ client.reports.get(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_abuse_reports</a>(...) -> ListAbuseReportsReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L194-L238">list_abuse_reports</a>(...) -> ListAbuseReportsReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -25356,7 +27199,7 @@ client.reports.list_abuse_reports(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_abuse_report</a>(...) -> AbuseComplaint</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L240-L289">get_abuse_report</a>(...) -> AbuseComplaint</code></summary>
 <dl>
 <dd>
 
@@ -25454,7 +27297,7 @@ client.reports.get_abuse_report(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_advice</a>(...) -> ListAdviceReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L291-L335">list_advice</a>(...) -> ListAdviceReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -25543,7 +27386,7 @@ client.reports.list_advice(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_click_details</a>(...) -> ListClickDetailsReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L337-L413">list_click_details</a>(...) -> ListClickDetailsReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -25672,7 +27515,7 @@ client.reports.list_click_details(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_click_detail</a>(...) -> ClickDetailReport</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L415-L473">get_click_detail</a>(...) -> ClickDetailReport</code></summary>
 <dl>
 <dd>
 
@@ -25778,7 +27621,7 @@ client.reports.get_click_detail(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_click_detail_members</a>(...) -> ListClickDetailMembersReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L475-L542">list_click_detail_members</a>(...) -> ListClickDetailMembersReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -25892,7 +27735,7 @@ client.reports.list_click_detail_members(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_click_detail_member</a>(...) -> ClickDetailMember</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L544-L603">get_click_detail_member</a>(...) -> ClickDetailMember</code></summary>
 <dl>
 <dd>
 
@@ -25999,7 +27842,7 @@ client.reports.get_click_detail_member(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_domain_performance</a>(...) -> ListDomainPerformanceReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L605-L649">list_domain_performance</a>(...) -> ListDomainPerformanceReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26088,7 +27931,7 @@ client.reports.list_domain_performance(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_ecommerce_product_activity</a>(...) -> ListEcommerceProductActivityReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L651-L719">list_ecommerce_product_activity</a>(...) -> ListEcommerceProductActivityReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26201,7 +28044,7 @@ client.reports.list_ecommerce_product_activity(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_eepurl</a>(...) -> ListEepurlReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L721-L765">list_eepurl</a>(...) -> ListEepurlReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26290,7 +28133,7 @@ client.reports.list_eepurl(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_email_activity</a>(...) -> ListEmailActivityReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L767-L838">list_email_activity</a>(...) -> ListEmailActivityReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26411,7 +28254,7 @@ client.reports.list_email_activity(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_email_activity</a>(...) -> EmailActivity</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L840-L903">get_email_activity</a>(...) -> EmailActivity</code></summary>
 <dl>
 <dd>
 
@@ -26525,7 +28368,7 @@ client.reports.get_email_activity(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_locations</a>(...) -> ListLocationsReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L905-L966">list_locations</a>(...) -> ListLocationsReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26630,7 +28473,7 @@ client.reports.list_locations(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_open_details</a>(...) -> ListOpenDetailsReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L968-L1050">list_open_details</a>(...) -> ListOpenDetailsReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26768,7 +28611,7 @@ client.reports.list_open_details(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_open_detail</a>(...) -> OpenActivity</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L1052-L1110">get_open_detail</a>(...) -> OpenActivity</code></summary>
 <dl>
 <dd>
 
@@ -26874,7 +28717,7 @@ client.reports.get_open_detail(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_sent_to</a>(...) -> ListSentToReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L1112-L1173">list_sent_to</a>(...) -> ListSentToReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -26979,7 +28822,7 @@ client.reports.list_sent_to(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_sent_to</a>(...) -> SentTo</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L1175-L1224">get_sent_to</a>(...) -> SentTo</code></summary>
 <dl>
 <dd>
 
@@ -27077,7 +28920,7 @@ client.reports.get_sent_to(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_sub_reports</a>(...) -> ListSubReportsReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L1226-L1270">list_sub_reports</a>(...) -> ListSubReportsReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -27166,7 +29009,7 @@ client.reports.list_sub_reports(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">list_unsubscribed</a>(...) -> ListUnsubscribedReportsResponse</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L1272-L1333">list_unsubscribed</a>(...) -> ListUnsubscribedReportsResponse</code></summary>
 <dl>
 <dd>
 
@@ -27271,7 +29114,7 @@ client.reports.list_unsubscribed(
 </dl>
 </details>
 
-<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py">get_unsubscribed</a>(...) -> Unsubscribes</code></summary>
+<details><summary><code>client.reports.<a href="src/mailchimp_marketing/reports/client.py#L1335-L1384">get_unsubscribed</a>(...) -> Unsubscribes</code></summary>
 <dl>
 <dd>
 
@@ -27370,7 +29213,7 @@ client.reports.get_unsubscribed(
 </details>
 
 ## SearchCampaigns
-<details><summary><code>client.search_campaigns.<a href="src/mailchimp_marketing/search_campaigns/client.py">list</a>(...) -> ListSearchCampaignsResponse</code></summary>
+<details><summary><code>client.search_campaigns.<a href="src/mailchimp_marketing/search_campaigns/client.py#L42-L86">list</a>(...) -> ListSearchCampaignsResponse</code></summary>
 <dl>
 <dd>
 
@@ -27460,7 +29303,7 @@ client.search_campaigns.list(
 </details>
 
 ## SmsCampaigns
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">list</a>(...) -> ListSmsCampaignsResponse</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L50-L100">list</a>(...) -> ListSmsCampaignsResponse</code></summary>
 <dl>
 <dd>
 
@@ -27555,7 +29398,7 @@ client.sms_campaigns.list()
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">create</a>(...) -> SmsCampaign</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L102-L160">create</a>(...) -> SmsCampaign</code></summary>
 <dl>
 <dd>
 
@@ -27592,6 +29435,7 @@ client = MailchimpClient(
 
 client.sms_campaigns.create(
     name="name",
+    list_id=1,
 )
 
 ```
@@ -27616,7 +29460,7 @@ client.sms_campaigns.create(
 <dl>
 <dd>
 
-**list_id:** `typing.Optional[int]` — The numeric ID of the list to send the campaign to.
+**list_id:** `int` — The numeric ID of the list to send the campaign to.
     
 </dd>
 </dl>
@@ -27660,7 +29504,7 @@ client.sms_campaigns.create(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">get</a>(...) -> SmsCampaign</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L162-L206">get</a>(...) -> SmsCampaign</code></summary>
 <dl>
 <dd>
 
@@ -27749,7 +29593,7 @@ client.sms_campaigns.get(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L208-L236">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -27822,7 +29666,7 @@ client.sms_campaigns.delete(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">update</a>(...) -> SmsCampaign</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L238-L295">update</a>(...) -> SmsCampaign</code></summary>
 <dl>
 <dd>
 
@@ -27927,7 +29771,7 @@ client.sms_campaigns.update(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">create_action_cancel_send</a>(...)</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L297-L327">create_action_cancel_send</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -28000,7 +29844,7 @@ client.sms_campaigns.create_action_cancel_send(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">create_action_schedule</a>(...)</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L329-L373">create_action_schedule</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -28083,7 +29927,7 @@ client.sms_campaigns.create_action_schedule(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">create_action_send</a>(...)</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L375-L405">create_action_send</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -28156,7 +30000,7 @@ client.sms_campaigns.create_action_send(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">get_content</a>(...) -> SmsCampaignContent</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L407-L451">get_content</a>(...) -> SmsCampaignContent</code></summary>
 <dl>
 <dd>
 
@@ -28245,7 +30089,7 @@ client.sms_campaigns.get_content(
 </dl>
 </details>
 
-<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py">upsert_content</a>(...) -> SmsCampaignContent</code></summary>
+<details><summary><code>client.sms_campaigns.<a href="src/mailchimp_marketing/sms_campaigns/client.py#L453-L498">upsert_content</a>(...) -> SmsCampaignContent</code></summary>
 <dl>
 <dd>
 
@@ -28336,7 +30180,7 @@ client.sms_campaigns.upsert_content(
 </details>
 
 ## SearchMembers
-<details><summary><code>client.search_members.<a href="src/mailchimp_marketing/search_members/client.py">list</a>(...) -> ListSearchMembersResponse</code></summary>
+<details><summary><code>client.search_members.<a href="src/mailchimp_marketing/search_members/client.py#L42-L90">list</a>(...) -> ListSearchMembersResponse</code></summary>
 <dl>
 <dd>
 
@@ -28434,7 +30278,7 @@ client.search_members.list(
 </details>
 
 ## TemplateFolders
-<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py">list</a>(...) -> ListTemplateFoldersResponse</code></summary>
+<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py#L50-L100">list</a>(...) -> ListTemplateFoldersResponse</code></summary>
 <dl>
 <dd>
 
@@ -28529,7 +30373,7 @@ client.template_folders.list()
 </dl>
 </details>
 
-<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py">create</a>(...) -> CreateTemplateFoldersResponse</code></summary>
+<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py#L102-L133">create</a>(...) -> CreateTemplateFoldersResponse</code></summary>
 <dl>
 <dd>
 
@@ -28602,7 +30446,7 @@ client.template_folders.create(
 </dl>
 </details>
 
-<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py">get</a>(...) -> GetTemplateFoldersResponse</code></summary>
+<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py#L135-L179">get</a>(...) -> GetTemplateFoldersResponse</code></summary>
 <dl>
 <dd>
 
@@ -28691,7 +30535,7 @@ client.template_folders.get(
 </dl>
 </details>
 
-<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py#L181-L209">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -28764,7 +30608,7 @@ client.template_folders.delete(
 </dl>
 </details>
 
-<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py">update</a>(...) -> UpdateTemplateFoldersResponse</code></summary>
+<details><summary><code>client.template_folders.<a href="src/mailchimp_marketing/template_folders/client.py#L211-L246">update</a>(...) -> UpdateTemplateFoldersResponse</code></summary>
 <dl>
 <dd>
 
@@ -28847,7 +30691,7 @@ client.template_folders.update(
 </details>
 
 ## templates
-<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py">list</a>(...) -> ListTemplatesResponse</code></summary>
+<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py#L51-L150">list</a>(...) -> ListTemplatesResponse</code></summary>
 <dl>
 <dd>
 
@@ -29014,7 +30858,7 @@ client.templates.list()
 </dl>
 </details>
 
-<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py">create</a>(...) -> TemplateInstance</code></summary>
+<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py#L152-L195">create</a>(...) -> TemplateInstance</code></summary>
 <dl>
 <dd>
 
@@ -29104,7 +30948,7 @@ client.templates.create(
 </dl>
 </details>
 
-<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py">get</a>(...) -> TemplateInstance</code></summary>
+<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py#L197-L241">get</a>(...) -> TemplateInstance</code></summary>
 <dl>
 <dd>
 
@@ -29193,7 +31037,7 @@ client.templates.get(
 </dl>
 </details>
 
-<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py#L243-L271">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -29266,7 +31110,7 @@ client.templates.delete(
 </dl>
 </details>
 
-<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py">update</a>(...) -> TemplateInstance</code></summary>
+<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py#L273-L321">update</a>(...) -> TemplateInstance</code></summary>
 <dl>
 <dd>
 
@@ -29363,7 +31207,7 @@ client.templates.update(
 </dl>
 </details>
 
-<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py">list_default_content</a>(...) -> ListDefaultContentTemplatesResponse</code></summary>
+<details><summary><code>client.templates.<a href="src/mailchimp_marketing/templates/client.py#L323-L367">list_default_content</a>(...) -> ListDefaultContentTemplatesResponse</code></summary>
 <dl>
 <dd>
 
@@ -29453,7 +31297,7 @@ client.templates.list_default_content(
 </details>
 
 ## VerifiedDomains
-<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py">list</a>() -> ListVerifiedDomainsResponse</code></summary>
+<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py#L48-L72">list</a>() -> ListVerifiedDomainsResponse</code></summary>
 <dl>
 <dd>
 
@@ -29516,7 +31360,7 @@ client.verified_domains.list()
 </dl>
 </details>
 
-<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py">create</a>(...) -> CreateVerifiedDomainsResponse</code></summary>
+<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py#L74-L105">create</a>(...) -> CreateVerifiedDomainsResponse</code></summary>
 <dl>
 <dd>
 
@@ -29589,7 +31433,7 @@ client.verified_domains.create(
 </dl>
 </details>
 
-<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py">get</a>(...) -> GetVerifiedDomainsResponse</code></summary>
+<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py#L107-L138">get</a>(...) -> GetVerifiedDomainsResponse</code></summary>
 <dl>
 <dd>
 
@@ -29662,7 +31506,7 @@ client.verified_domains.get(
 </dl>
 </details>
 
-<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py">delete</a>(...)</code></summary>
+<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py#L140-L168">delete</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -29735,7 +31579,7 @@ client.verified_domains.delete(
 </dl>
 </details>
 
-<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py">create_action_verify</a>(...) -> CreateActionVerifyVerifiedDomainsResponse</code></summary>
+<details><summary><code>client.verified_domains.<a href="src/mailchimp_marketing/verified_domains/client.py#L170-L205">create_action_verify</a>(...) -> CreateActionVerifyVerifiedDomainsResponse</code></summary>
 <dl>
 <dd>
 
