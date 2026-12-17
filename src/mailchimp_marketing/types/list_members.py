@@ -60,6 +60,11 @@ class ListMembers(UniversalBaseModel):
     As Mailchimp evolves beyond email, you may eventually have contacts without email addresses. While the `id` is the MD5 hash of their email address, this `contact_id` is agnostic of contact’s inclusion of an email address.
     """
 
+    date_added: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated.
+    """
+
     email_address: typing.Optional[str] = pydantic.Field(default=None)
     """
     Email address for a subscriber.

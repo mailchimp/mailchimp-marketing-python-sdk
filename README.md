@@ -1,6 +1,6 @@
 # Mailchimp Python Library
 
-[![pypi](https://img.shields.io/pypi/v/mailchimp-marketing)](https://pypi.python.org/pypi/mailchimp-marketing)
+[![pypi](https://img.shields.io/pypi/v/mailchimp-marketing-sdk)](https://pypi.python.org/pypi/mailchimp-marketing-sdk)
 
 The Mailchimp Python library provides convenient access to the Mailchimp APIs from Python.
 
@@ -23,7 +23,7 @@ The Mailchimp Python library provides convenient access to the Mailchimp APIs fr
 ## Installation
 
 ```sh
-pip install mailchimp-marketing
+pip install mailchimp-marketing-sdk
 ```
 
 ## Reference

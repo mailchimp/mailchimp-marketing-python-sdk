@@ -7,9 +7,9 @@
     "package_name": "mailchimp_marketing",
     "client_class_name": "MailchimpClient"
   },
-  "originGitCommit": "2915896a998c8e6032a2b84bc4c0d3fdaebf3c0c",
+  "originGitCommit": "7735f2a0b9ec3b8d3e894d41403b5ae3543cbafb",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "3.0.81"
+  "sdkVersion": "3.0.82"
 }

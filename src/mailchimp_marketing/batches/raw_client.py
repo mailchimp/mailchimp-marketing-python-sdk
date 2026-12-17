@@ -28,7 +28,9 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
+from ..errors.content_too_large_error import ContentTooLargeError
 from ..types.batch import Batch
+from ..types.content_too_large_error_body import ContentTooLargeErrorBody
 from .types.create_batches_request_operations_item import CreateBatchesRequestOperationsItem
 from .types.list_batches_response import ListBatchesResponse
 from pydantic import ValidationError
@@ -166,6 +168,17 @@ class RawBatchesClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -401,6 +414,17 @@ class AsyncRawBatchesClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)

@@ -1,12 +1,12 @@
 [project]
-name = "mailchimp-marketing"
+name = "mailchimp-marketing-sdk"
 dynamic = ["version"]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 
 [tool.poetry]
-name = "mailchimp-marketing"
-version = "1.0.3"
+name = "mailchimp-marketing-sdk"
+version = "3.0.82"
 description = ""
 readme = "README.md"
 authors = []

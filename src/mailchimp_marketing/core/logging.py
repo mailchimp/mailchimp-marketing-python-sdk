@@ -40,7 +40,7 @@ class ConsoleLogger:
     _logger: logging.Logger
 
     def __init__(self) -> None:
-        self._logger = logging.getLogger("mailchimp.marketing")
+        self._logger = logging.getLogger("mailchimp.marketing.sdk")
         if not self._logger.handlers:
             handler = logging.StreamHandler()
             handler.setFormatter(logging.Formatter("%(levelname)s - %(message)s"))
