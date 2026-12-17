@@ -111,7 +111,7 @@ class TestDefaultClientsWithoutAiohttp(unittest.TestCase):
 
             with self.assertRaises(RuntimeError) as ctx:
                 mailchimp_marketing._default_clients.DefaultAioHttpClient()
-            self.assertIn("pip install mailchimp-marketing[aiohttp]", str(ctx.exception))
+            self.assertIn("pip install mailchimp-marketing-sdk[aiohttp]", str(ctx.exception))
 
         importlib.reload(mailchimp_marketing._default_clients)
 

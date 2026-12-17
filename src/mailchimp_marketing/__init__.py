@@ -219,6 +219,7 @@ if typing.TYPE_CHECKING:
         ConnectedSiteLinksItem,
         ConnectedSiteLinksItemMethod,
         ConnectedSiteSiteScript,
+        ContentTooLargeErrorBody,
         Conversation,
         ConversationLastMessage,
         ConversationLinksItem,
@@ -695,6 +696,7 @@ if typing.TYPE_CHECKING:
         UnsubscribesMergeFieldsValue,
         UnsubscribesMergeFieldsValueAddr1,
     )
+    from .errors import ContentTooLargeError
     from . import (
         account_exports,
         activity_feed,
@@ -1698,6 +1700,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectedSiteLinksItem": ".types",
     "ConnectedSiteLinksItemMethod": ".types",
     "ConnectedSiteSiteScript": ".types",
+    "ContentTooLargeError": ".errors",
+    "ContentTooLargeErrorBody": ".types",
     "Conversation": ".types",
     "ConversationLastMessage": ".types",
     "ConversationLinksItem": ".types",
@@ -3131,6 +3135,8 @@ __all__ = [
     "ConnectedSiteLinksItem",
     "ConnectedSiteLinksItemMethod",
     "ConnectedSiteSiteScript",
+    "ContentTooLargeError",
+    "ContentTooLargeErrorBody",
     "Conversation",
     "ConversationLastMessage",
     "ConversationLinksItem",

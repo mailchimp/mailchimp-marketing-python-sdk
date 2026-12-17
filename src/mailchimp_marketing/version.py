@@ -16,4 +16,4 @@
 
 from importlib import metadata
 
-__version__ = metadata.version("mailchimp-marketing")
+__version__ = metadata.version("mailchimp-marketing-sdk")
