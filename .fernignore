@@ -4,3 +4,4 @@
 .gitattributes
 LICENSE
 NOTICE
+.github/workflows/ci.yml
