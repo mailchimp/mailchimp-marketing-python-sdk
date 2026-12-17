@@ -49,12 +49,12 @@ class BaseClientWrapper:
         import platform
 
         headers: typing.Dict[str, str] = {
-            "User-Agent": "mailchimp-marketing-sdk/3.0.82",
+            "User-Agent": "mailchimp-marketing-sdk/1.0.4",
             "X-Codegen-Language": "Python",
             "X-Codegen-Runtime": f"python/{platform.python_version()}",
             "X-Codegen-Platform": f"{platform.system().lower()}/{platform.release()}",
             "X-Codegen-SDK-Name": "mailchimp-marketing-sdk",
-            "X-Codegen-SDK-Version": "3.0.82",
+            "X-Codegen-SDK-Version": "1.0.4",
             **(self.get_custom_headers() or {}),
         }
         if include_token:
