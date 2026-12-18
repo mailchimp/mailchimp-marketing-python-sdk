@@ -5,3 +5,5 @@
 LICENSE
 NOTICE
 .github/workflows/ci.yml
+integration/
+.github/workflows/integration.yml

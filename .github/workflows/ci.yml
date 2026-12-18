@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: poetry install
       - name: Compile
-        run: poetry run mypy .
+        run: poetry run mypy . --exclude "^integration/"
   test:
     runs-on: ubuntu-latest
     steps:
@@ -39,13 +39,13 @@ jobs:
         run: poetry install
 
       - name: Test
-        run: poetry run pytest -rP -n auto .
+        run: poetry run pytest -rP -n auto --ignore=integration .
 
       - name: Install aiohttp extra
         run: poetry install --extras aiohttp
 
       - name: Test (aiohttp)
-        run: poetry run pytest -rP -n auto -m aiohttp .
+        run: poetry run pytest -rP -n auto -m aiohttp --ignore=integration .
 
   build:
     name: Build distribution

@@ -1,0 +1,40 @@
+# Integration tests: build and install the SDK wheel and call the live
+# Mailchimp Marketing API. publish-marketing-sdks in
+# mailchimp/fern-marketing-api-docs requires this workflow's "integration" job
+# to pass on a commit before it tags a release.
+#
+# Requires the organization secret MAILCHIMP_MARKETING_INTEGRATION_TEST_TOKEN
+# and the organization variable MAILCHIMP_MARKETING_INTEGRATION_TEST_EMAIL.
+name: integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The tests share one Mailchimp account, so run one at a time.
+concurrency:
+  group: mailchimp-integration-python
+  cancel-in-progress: false
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Set up python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: Run integration tests
+        env:
+          MAILCHIMP_MARKETING_INTEGRATION_TEST_TOKEN: ${{ secrets.MAILCHIMP_MARKETING_INTEGRATION_TEST_TOKEN }}
+          MAILCHIMP_MARKETING_INTEGRATION_TEST_EMAIL: ${{ vars.MAILCHIMP_MARKETING_INTEGRATION_TEST_EMAIL }}
+        run: ./integration/run.sh
