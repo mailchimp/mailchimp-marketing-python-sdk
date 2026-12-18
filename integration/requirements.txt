@@ -1,0 +1,3 @@
+# Test-only dependencies. The SDK itself is installed from the wheel that run.sh builds.
+build>=1.2
+pytest>=8
