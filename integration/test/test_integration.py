@@ -116,6 +116,11 @@ def get_or_create_list() -> None:
     state.list_id = created.id
 
 
+def get_list() -> None:
+    subscriber_list = client.lists.get(state.list_id)
+    assert subscriber_list.id == state.list_id
+
+
 def create_member() -> None:
     member = client.lists.create_member(
         state.list_id,
@@ -178,6 +183,7 @@ def list_stores() -> None:
 STEPS: typing.List[typing.Tuple[str, typing.Callable[[], None]]] = [
     ("GET /3.0/ping", ping),
     ("GET /3.0/lists, creating a list if there are none", get_or_create_list),
+    ("GET /3.0/lists/{list_id}", get_list),
     ("POST /3.0/lists/{list_id}/members", create_member),
     ("POST /3.0/audiences/{audience_id}/contacts", create_contact),
     ("GET /3.0/audiences/{audience_id}/contacts/{contact_id} has source API - Generic", get_contact),
